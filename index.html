@@ -10,21 +10,16 @@
   <meta name="apple-mobile-web-app-title" content="AnchoText" />
   <meta name="description" content="AnchoText — offline multilingual reader with karaoke voiceover, dictionary and spaced repetition" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" href="icons/icon-192.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <title>AnchoText</title>
   <link rel="stylesheet" href="style.css" />
 </head>
-<body data-theme="dark">
+<body data-theme="amoled">
   <div id="app">
+
     <!-- ============ LIBRARY ============ -->
     <section id="screen-library" class="screen active" aria-label="Library">
-      <header class="top-bar">
-        <h1 class="top-title" data-i18n="library">Library</h1>
-        <button class="icon-btn" id="btn-library-settings" aria-label="Settings">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-        </button>
-      </header>
       <div class="screen-body" id="library-body">
         <div id="library-list"></div>
         <div id="library-empty" class="empty-state" hidden>
@@ -34,34 +29,26 @@
       </div>
     </section>
 
-    <!-- ============ READ (Reader launcher / recent) ============ -->
+    <!-- ============ READ ============ -->
     <section id="screen-read" class="screen" aria-label="Read">
-      <header class="top-bar">
-        <h1 class="top-title" data-i18n="read">Read</h1>
-      </header>
       <div class="screen-body" id="read-body">
+        <div class="screen-heading">
+          <h1 class="screen-title" data-i18n="recent_texts">Recent texts</h1>
+        </div>
         <div id="read-recent"></div>
       </div>
     </section>
 
     <!-- ============ QUIZ ============ -->
     <section id="screen-quiz" class="screen" aria-label="Quiz">
-      <header class="top-bar">
-        <h1 class="top-title" data-i18n="quiz">Quiz</h1>
-        <button class="icon-btn" id="btn-quiz-deck" aria-label="Deck management">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </button>
-      </header>
       <div class="screen-body" id="quiz-body">
-        <div id="quiz-content"></div>
+        <div id="quiz-setup" class="quiz-setup"></div>
+        <div id="quiz-active" class="quiz-active" hidden></div>
       </div>
     </section>
 
     <!-- ============ SETTINGS ============ -->
     <section id="screen-settings" class="screen" aria-label="Settings">
-      <header class="top-bar">
-        <h1 class="top-title" data-i18n="settings">Settings</h1>
-      </header>
       <div class="screen-body" id="settings-body">
         <div id="settings-content"></div>
       </div>
@@ -76,7 +63,7 @@
     <nav class="tab-bar" aria-label="Main navigation">
       <button class="tab active" data-tab="library">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-        <span data-i18n="list">List</span>
+        <span data-i18n="library">Library</span>
       </button>
       <button class="tab" data-tab="read">
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
@@ -95,42 +82,52 @@
 
   <!-- ============ READER VIEW ============ -->
   <div id="reader-view" class="reader hidden" aria-hidden="true">
-    <header class="reader-top">
+    <div class="reader-top">
       <button class="icon-btn" id="reader-back" aria-label="Back">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       </button>
       <h2 class="reader-title" id="reader-title">Title</h2>
-      <button class="icon-btn" id="reader-settings" aria-label="Text settings">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
-      </button>
-    </header>
-
+    </div>
     <div class="reader-content" id="reader-content"></div>
 
+    <!-- Bottom Player Bar -->
     <div class="player-bar">
-      <button class="icon-btn" id="btn-prev" aria-label="Previous sentence">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
-      </button>
-      <button class="icon-btn play-btn" id="btn-play" aria-label="Play">
-        <svg id="icon-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-        <svg id="icon-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor" stroke="none" hidden><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-      </button>
-      <button class="icon-btn" id="btn-next" aria-label="Next sentence">
-        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
-      </button>
-      <div class="speed-select">
-        <select id="speed-select" aria-label="Playback speed">
-          <option value="0.5">0.5x</option>
-          <option value="0.75">0.75x</option>
-          <option value="1" selected>1.0x</option>
-          <option value="1.25">1.25x</option>
-          <option value="1.5">1.5x</option>
-        </select>
+      <div class="player-left">
+        <button class="speed-btn" id="speed-btn" aria-label="Playback speed">1.0x</button>
+        <div class="controls">
+          <button class="icon-btn" id="btn-prev" aria-label="Previous sentence">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+          </button>
+          <button class="icon-btn play-btn" id="btn-play" aria-label="Play">
+            <svg id="icon-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" stroke="none"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" stroke="none" hidden><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+          </button>
+          <button class="icon-btn" id="btn-next" aria-label="Next sentence">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="player-right">
+        <div class="text-toggles" id="text-toggles"></div>
+        <button class="icon-btn" id="reader-settings" aria-label="Reader settings">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+        </button>
       </div>
     </div>
   </div>
 
-  <!-- ============ SELECTION POPUP (floating) ============ -->
+  <!-- ============ READER SETTINGS POPOVER ============ -->
+  <div id="reader-settings-panel" class="reader-settings-panel" hidden>
+    <div class="rsp-header">
+      <span data-i18n="reader_settings">Reader settings</span>
+      <button class="icon-btn" id="rsp-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="rsp-body"></div>
+  </div>
+
+  <!-- ============ SELECTION POPUP ============ -->
   <div id="sel-popup" class="sel-popup" hidden>
     <button class="sel-btn" data-act="lookup" data-i18n-title="lookup">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -144,6 +141,31 @@
     <button class="sel-btn" data-act="add" data-i18n-title="add_to_study">
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
     </button>
+  </div>
+
+  <!-- ============ FALLBACK WORD MENU ============ -->
+  <div id="fallback-menu-backdrop" class="sheet-backdrop" hidden></div>
+  <div id="fallback-menu" class="bottom-sheet fallback-menu" hidden aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-body">
+      <div class="fallback-word" id="fallback-word">word</div>
+      <p class="fallback-hint" id="fallback-hint">No dictionary data for this word.</p>
+      <div class="fallback-actions">
+        <button class="btn btn-secondary fallback-btn" id="fb-share">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span data-i18n="share">Share</span>
+        </button>
+        <button class="btn btn-secondary fallback-btn" id="fb-dict">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span data-i18n="open_dictionary_app">Dictionary app</span>
+        </button>
+        <button class="btn btn-secondary fallback-btn" id="fb-web">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span data-i18n="open_online">Online service</span>
+        </button>
+      </div>
+      <button class="btn btn-ghost fallback-cancel" id="fb-cancel" data-i18n="cancel">Cancel</button>
+    </div>
   </div>
 
   <!-- ============ WORD BOTTOM SHEET ============ -->
@@ -169,6 +191,6 @@
   <!-- ============ TOAST ============ -->
   <div id="toast" class="toast" hidden></div>
 
-  <script type="module" src="app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
