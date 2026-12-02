@@ -1,28 +1,24 @@
 /* ============================================================
-   AnchoText v4.0 — 100% offline multilingual reader PWA
-   Changes:
-   - Custom design system for all form controls (CSS)
-   - Top bars removed; controls integrated into workspaces
-   - Library: nested sublist visuals; Settings icon removed
-   - Read: recent texts view; translation toggle uses Lucide
-     Languages SVG; reader settings moved into player bar as
-     compact popover; IPA toggle functional; quick translation
-     toggle on player bar
-   - Quiz: state machine (Setup ↔ Active Flashcard); 5 card-face
-     fields; new defaults
-   - Settings: logical grouping, live preview, dictionary app +
-     online service presets with custom management, cross-platform
-     TTS settings handling
+   AnchoText v4.1 — 100% offline multilingual reader PWA
+   Changes (v4.1):
+   - Reader panel: theme & display toggles removed
+   - Reader typography scoped to #reader-content only
+   - Vocabulary highlight moved to bottom bar (#btn-highlight)
+   - Quiz Setup: 2-column parallel chip card-faces selector
+   - Quiz Card: single-container architecture, zero layout shift
+   - Settings: grouped section cards with per-section Reset
+   - Settings: sticky live preview in Text settings
+   - Settings: unified dictionary list with radio + edit modal
    ============================================================ */
 
 const I18N = {
-  en: { library: "Library", read: "Read", quiz: "Quiz", settings: "Settings", recent_texts: "Recent texts", no_texts: "No texts yet. Tap + to add your first text.", lookup: "Look up", share: "Share", copy: "Copy", add_to_study: "Add to study list", due_now: "Due now", total_cards: "Total cards", all: "All", show_answer: "Show answer", again: "Again", hard: "Difficult", good: "Good", easy: "Easy", no_cards: "No cards yet. Add words from the reader by tapping them.", all_caught_up: "All caught up! No cards due right now.", deck: "Deck", card_faces: "Card faces", front: "Front", back: "Back", target_word: "Word", word_transcription: "Word Transcription", word_translation: "Word Translation", sentence: "Sentence", sentence_translation: "Sentence Translation", deck_source: "Deck source", all_texts: "All texts", appearance: "Appearance", theme: "Theme", accent: "Accent color", typography: "Typography", font_size: "Font size", font_family: "Font family", line_spacing: "Line spacing", para_spacing: "Paragraph spacing", text_align: "Text alignment", left: "Left", justify: "Justify", center: "Center", reader: "Reader", reader_settings: "Reader settings", show_translation: "Show line-by-line translation", show_transcription: "Show transcription in dictionary", highlight_vocab: "Highlight vocabulary words", interface_language: "Interface language", data_backup: "Data & Backup", storage_status: "Storage status", export_data: "Export all data", import_backup: "Import backup", local_backups: "Local Backups", no_backups: "No backups yet.", tts_management: "Text-to-Speech", tts_engine: "Preferred TTS voice", tts_missing: "No voice available for this language", tts_open_settings: "Open system TTS settings", restore: "Restore", export_json: "Export JSON", import_json: "Import JSON", done: "Done", cancel: "Cancel", save: "Save", next: "Next", back: "Back", add_text: "Add Text", load_json: "Load prepared JSON", create_step: "Create step by step", already_in_srs: "Already in SRS deck", add_to_srs: "Add to SRS", enter_translation: "Enter translation...", not_in_dict: "Not in the text dictionary. You can add a translation:", text_saved: "Text saved!", added_to_srs: "Added to SRS deck", delete_text: "Delete this text?", text_deleted: "Text deleted", export_done: "Backup exported", import_done: "Backup imported successfully", restore_confirm: "Restore this backup? Current data will be replaced.", no_voice: "No voice installed for this language. Install a language pack in system settings.", demo_title: "Demo: English Basics", app_title: "AnchoText", open_dictionary_app: "Dictionary app", open_online: "Online service", fallback_no_data: "No dictionary data for this word. Use an external service:", settings_external: "External dictionaries", dict_app: "Dictionary app", dict_app_custom: "Custom URL scheme", online_service: "Online service URL", save_custom: "Save custom", missing_word: "Word not found in dictionary", start_quiz: "Start", quiz_back: "Back", setup_quiz: "Quiz setup", preset: "Preset", custom: "Custom", add_custom: "Add custom", delete: "Delete", active: "Active", preview_text: "The quick brown fox jumps over the lazy dog.", preview_trans: "/ðə kwɪk braʊn fɒks dʒʌmps ˈəʊvə ðə ˈleɪzi dɒɡ/", preview_tgt: "Быстрая коричневая лиса прыгает через ленивую собаку." },
-  ru: { library: "Библиотека", read: "Чтение", quiz: "Карточки", settings: "Настройки", recent_texts: "Недавние тексты", no_texts: "Пока нет текстов. Нажмите +, чтобы добавить первый.", lookup: "Перевод", share: "Поделиться", copy: "Копировать", add_to_study: "В список изучения", due_now: "К повторению", total_cards: "Всего карточек", all: "Все", show_answer: "Показать ответ", again: "Снова", hard: "Сложно", good: "Хорошо", easy: "Легко", no_cards: "Пока нет карточек. Добавляйте слова из режима чтения.", all_caught_up: "Всё повторено! Нет карточек к повторению.", deck: "Колода", card_faces: "Поля карточки", front: "Лицо", back: "Обратная сторона", target_word: "Слово", word_transcription: "Транскрипция слова", word_translation: "Перевод слова", sentence: "Предложение", sentence_translation: "Перевод предложения", deck_source: "Источник колоды", all_texts: "Все тексты", appearance: "Внешний вид", theme: "Тема", accent: "Акцентный цвет", typography: "Типографика", font_size: "Размер шрифта", font_family: "Шрифт", line_spacing: "Межстрочный интервал", para_spacing: "Отступ между абзацами", text_align: "Выравнивание", left: "По левому", justify: "По ширине", center: "По центру", reader: "Чтение", reader_settings: "Настройки чтения", show_translation: "Показывать перевод строк", show_transcription: "Показывать транскрипцию", highlight_vocab: "Подсвечивать изученные слова", interface_language: "Язык интерфейса", data_backup: "Данные и резервные копии", storage_status: "Статус хранилища", export_data: "Экспорт всех данных", import_backup: "Импорт резервной копии", local_backups: "Локальные копии", no_backups: "Резервных копий пока нет.", tts_management: "Синтез речи", tts_engine: "Предпочитаемый голос", tts_missing: "Нет голоса для этого языка", tts_open_settings: "Открыть настройки TTS", restore: "Восстановить", export_json: "Экспорт JSON", import_json: "Импорт JSON", done: "Готово", cancel: "Отмена", save: "Сохранить", next: "Далее", back: "Назад", add_text: "Добавить текст", load_json: "Загрузить готовый JSON", create_step: "Создать пошагово", already_in_srs: "Уже в колоде", add_to_srs: "В колоду", enter_translation: "Введите перевод...", not_in_dict: "Нет в словаре текста. Можно добавить перевод:", text_saved: "Текст сохранён!", added_to_srs: "Добавлено в колоду", delete_text: "Удалить этот текст?", text_deleted: "Текст удалён", export_done: "Копия экспортирована", import_done: "Копия импортирована", restore_confirm: "Восстановить копию? Текущие данные будут заменены.", no_voice: "Нет установленного голоса для этого языка. Установите языковой пакет в настройках системы.", demo_title: "Демо: Английский базовый", app_title: "AnchoText", open_dictionary_app: "Приложение-словарь", open_online: "Онлайн-сервис", fallback_no_data: "Нет данных в словаре для этого слова. Используйте внешний сервис:", settings_external: "Внешние словари", dict_app: "Приложение-словарь", dict_app_custom: "Своя URL-схема", online_service: "URL онлайн-сервиса", save_custom: "Сохранить", missing_word: "Слово не найдено в словаре", start_quiz: "Начать", quiz_back: "Назад", setup_quiz: "Настройка карточек", preset: "Пресет", custom: "Свой", add_custom: "Добавить свой", delete: "Удалить", active: "Активен", preview_text: "Быстрая коричневая лиса прыгает через ленивую собаку.", preview_trans: "/ˈbɨstrəjə kərˈitɕnʲɪvəjə lʲɪˈsa prɨˈɡaɪt tɕɪrʲɪz lʲɪˈnʲivuju sɐˈbakʊ/", preview_tgt: "The quick brown fox jumps over the lazy dog." },
-  es: { library: "Biblioteca", read: "Leer", quiz: "Tarjetas", settings: "Ajustes", recent_texts: "Textos recientes", no_texts: "Aún no hay textos. Pulsa + para añadir el primero.", lookup: "Buscar", share: "Compartir", copy: "Copiar", add_to_study: "Añadir a estudio", due_now: "Para repasar", total_cards: "Total tarjetas", all: "Todas", show_answer: "Mostrar respuesta", again: "Otra vez", hard: "Difícil", good: "Bien", easy: "Fácil", no_cards: "Aún no hay tarjetas. Añade palabras desde el lector.", all_caught_up: "¡Todo repasado!", deck: "Mazo", card_faces: "Caras de tarjeta", front: "Frente", back: "Reverso", target_word: "Palabra", word_transcription: "Transcripción de la palabra", word_translation: "Traducción de la palabra", sentence: "Oración", sentence_translation: "Traducción de la oración", deck_source: "Fuente del mazo", all_texts: "Todos los textos", appearance: "Apariencia", theme: "Tema", accent: "Color de acento", typography: "Tipografía", font_size: "Tamaño de fuente", font_family: "Fuente", line_spacing: "Interlineado", para_spacing: "Espaciado entre párrafos", text_align: "Alineación", left: "Izquierda", justify: "Justificado", center: "Centro", reader: "Lector", reader_settings: "Ajustes del lector", show_translation: "Mostrar traducción por línea", show_transcription: "Mostrar transcripción", highlight_vocab: "Resaltar vocabulario", interface_language: "Idioma de la interfaz", data_backup: "Datos y copias", storage_status: "Estado del almacenamiento", export_data: "Exportar todos los datos", import_backup: "Importar copia", local_backups: "Copias locales", no_backups: "Aún no hay copias.", tts_management: "Texto a voz", tts_engine: "Voz preferida", tts_missing: "No hay voz para este idioma", tts_open_settings: "Abrir ajustes de TTS del sistema", restore: "Restaurar", export_json: "Exportar JSON", import_json: "Importar JSON", done: "Hecho", cancel: "Cancelar", save: "Guardar", next: "Siguiente", back: "Atrás", add_text: "Añadir texto", load_json: "Cargar JSON preparado", create_step: "Crear paso a paso", already_in_srs: "Ya en el mazo", add_to_srs: "Añadir al mazo", enter_translation: "Introduce traducción...", not_in_dict: "No está en el diccionario del texto. Puedes añadir traducción:", text_saved: "¡Texto guardado!", added_to_srs: "Añadido al mazo", delete_text: "¿Eliminar este texto?", text_deleted: "Texto eliminado", export_done: "Copia exportada", import_done: "Copia importada", restore_confirm: "¿Restaurar copia? Se reemplazarán los datos actuales.", no_voice: "No hay voz instalada para este idioma. Instala un paquete en ajustes del sistema.", demo_title: "Demo: Inglés básico", app_title: "AnchoText", open_dictionary_app: "App de diccionario", open_online: "Servicio en línea", fallback_no_data: "No hay datos de diccionario para esta palabra. Usa un servicio externo:", settings_external: "Diccionarios externos", dict_app: "App de diccionario", dict_app_custom: "Esquema de URL personalizado", online_service: "URL del servicio en línea", save_custom: "Guardar", missing_word: "Palabra no encontrada en el diccionario", start_quiz: "Empezar", quiz_back: "Atrás", setup_quiz: "Configurar tarjetas", preset: "Preajuste", custom: "Personalizado", add_custom: "Añadir personalizado", delete: "Eliminar", active: "Activo", preview_text: "El veloz murciélago hindú comía feliz cardillo y kiwi.", preview_trans: "/el βeˈloθ muɾˈθjelaɣo inˈdu koˈmia feˈliθ kaɾˈdiʎo i ˈkiwi/", preview_tgt: "The quick Hindu bat happily ate cardillo and kiwi." },
-  zh: { library: "书库", read: "阅读", quiz: "测验", settings: "设置", recent_texts: "最近阅读", no_texts: "还没有文本。点击 + 添加第一篇。", lookup: "查词", share: "分享", copy: "复制", add_to_study: "加入学习", due_now: "待复习", total_cards: "总卡片", all: "全部", show_answer: "显示答案", again: "重来", hard: "困难", good: "良好", easy: "简单", no_cards: "还没有卡片。在阅读中点击单词添加。", all_caught_up: "全部复习完成！", deck: "卡组", card_faces: "卡片面", front: "正面", back: "背面", target_word: "单词", word_transcription: "单词注音", word_translation: "单词翻译", sentence: "例句", sentence_translation: "例句翻译", deck_source: "卡组来源", all_texts: "全部文本", appearance: "外观", theme: "主题", accent: "强调色", typography: "排版", font_size: "字号", font_family: "字体", line_spacing: "行距", para_spacing: "段落间距", text_align: "对齐", left: "左对齐", justify: "两端对齐", center: "居中", reader: "阅读器", reader_settings: "阅读设置", show_translation: "显示逐行翻译", show_transcription: "显示音标", highlight_vocab: "高亮词汇", interface_language: "界面语言", data_backup: "数据与备份", storage_status: "存储状态", export_data: "导出全部数据", import_backup: "导入备份", local_backups: "本地备份", no_backups: "暂无备份。", tts_management: "语音合成", tts_engine: "首选语音", tts_missing: "此语言没有可用语音", tts_open_settings: "打开系统语音设置", restore: "恢复", export_json: "导出 JSON", import_json: "导入 JSON", done: "完成", cancel: "取消", save: "保存", next: "下一步", back: "返回", add_text: "添加文本", load_json: "加载 JSON", create_step: "分步创建", already_in_srs: "已在卡组中", add_to_srs: "加入卡组", enter_translation: "输入翻译...", not_in_dict: "文本词典中无此词。可添加翻译：", text_saved: "文本已保存！", added_to_srs: "已加入卡组", delete_text: "删除此文本？", text_deleted: "文本已删除", export_done: "备份已导出", import_done: "备份已导入", restore_confirm: "恢复此备份？当前数据将被替换。", no_voice: "此语言未安装语音。请在系统设置中安装语言包。", demo_title: "演示：英语基础", app_title: "AnchoText", open_dictionary_app: "词典应用", open_online: "在线服务", fallback_no_data: "词典中无此词。请使用外部服务：", settings_external: "外部词典", dict_app: "词典应用", dict_app_custom: "自定义 URL 方案", online_service: "在线服务 URL", save_custom: "保存", missing_word: "词典中未找到单词", start_quiz: "开始", quiz_back: "返回", setup_quiz: "卡片设置", preset: "预设", custom: "自定义", add_custom: "添加自定义", delete: "删除", active: "激活", preview_text: "敏捷的棕色狐狸跳过懒惰的狗。", preview_trans: "/mǐnjié de zōngsè húli tiàoguò lǎnduò de gǒu/", preview_tgt: "The quick brown fox jumps over the lazy dog." },
-  fr: { library: "Bibliothèque", read: "Lire", quiz: "Cartes", settings: "Réglages", recent_texts: "Textes récents", no_texts: "Pas encore de textes. Appuyez sur + pour ajouter le premier.", lookup: "Rechercher", share: "Partager", copy: "Copier", add_to_study: "Ajouter à l'étude", due_now: "À réviser", total_cards: "Total cartes", all: "Toutes", show_answer: "Afficher la réponse", again: "Encore", hard: "Difficile", good: "Bien", easy: "Facile", no_cards: "Pas encore de cartes. Ajoutez des mots depuis le lecteur.", all_caught_up: "Tout est révisé !", deck: "Paquet", card_faces: "Faces des cartes", front: "Recto", back: "Verso", target_word: "Mot", word_transcription: "Transcription du mot", word_translation: "Traduction du mot", sentence: "Phrase", sentence_translation: "Traduction de la phrase", deck_source: "Source du paquet", all_texts: "Tous les textes", appearance: "Apparence", theme: "Thème", accent: "Couleur d'accent", typography: "Typographie", font_size: "Taille de police", font_family: "Police", line_spacing: "Interligne", para_spacing: "Espacement des paragraphes", text_align: "Alignement", left: "Gauche", justify: "Justifié", center: "Centré", reader: "Lecteur", reader_settings: "Réglages du lecteur", show_translation: "Afficher la traduction ligne par ligne", show_transcription: "Afficher la transcription", highlight_vocab: "Surligner le vocabulaire", interface_language: "Langue de l'interface", data_backup: "Données et sauvegardes", storage_status: "État du stockage", export_data: "Exporter toutes les données", import_backup: "Importer une sauvegarde", local_backups: "Sauvegardes locales", no_backups: "Aucune sauvegarde.", tts_management: "Synthèse vocale", tts_engine: "Voix préférée", tts_missing: "Aucune voix pour cette langue", tts_open_settings: "Ouvrir les réglages TTS du système", restore: "Restaurer", export_json: "Exporter JSON", import_json: "Importer JSON", done: "Terminé", cancel: "Annuler", save: "Enregistrer", next: "Suivant", back: "Retour", add_text: "Ajouter un texte", load_json: "Charger un JSON", create_step: "Créer étape par étape", already_in_srs: "Déjà dans le paquet", add_to_srs: "Ajouter au paquet", enter_translation: "Saisir la traduction...", not_in_dict: "Absent du dictionnaire du texte. Ajoutez une traduction :", text_saved: "Texte enregistré !", added_to_srs: "Ajouté au paquet", delete_text: "Supprimer ce texte ?", text_deleted: "Texte supprimé", export_done: "Sauvegarde exportée", import_done: "Sauvegarde importée", restore_confirm: "Restaurer cette sauvegarde ? Les données actuelles seront remplacées.", no_voice: "Aucune voix installée pour cette langue. Installez un pack dans les réglages système.", demo_title: "Démo : Anglais de base", app_title: "AnchoText", open_dictionary_app: "App dictionnaire", open_online: "Service en ligne", fallback_no_data: "Aucune donnée de dictionnaire pour ce mot. Utilisez un service externe :", settings_external: "Dictionnaires externes", dict_app: "App dictionnaire", dict_app_custom: "Schéma d'URL personnalisé", online_service: "URL du service en ligne", save_custom: "Enregistrer", missing_word: "Mot introuvable dans le dictionnaire", start_quiz: "Commencer", quiz_back: "Retour", setup_quiz: "Configurer les cartes", preset: "Préréglage", custom: "Personnalisé", add_custom: "Ajouter personnalisé", delete: "Supprimer", active: "Actif", preview_text: "Le vif renard brun saute par-dessus le chien paresseux.", preview_trans: "/lə vif ʁənaʁ bʁœ̃ sot paʁdəsy lə ʃjɛ̃ paʁɛsø/", preview_tgt: "The quick brown fox jumps over the lazy dog." },
-  ja: { library: "ライブラリ", read: "読む", quiz: "クイズ", settings: "設定", recent_texts: "最近のテキスト", no_texts: "テキストがありません。+ を押して追加してください。", lookup: "調べる", share: "共有", copy: "コピー", add_to_study: "学習に追加", due_now: "復習待ち", total_cards: "カード総数", all: "すべて", show_answer: "答えを表示", again: "もう一度", hard: "難しい", good: "普通", easy: "簡単", no_cards: "カードがありません。リーダーで単語をタップして追加してください。", all_caught_up: "すべて復習済みです！", deck: "デッキ", card_faces: "カード面", front: "表", back: "裏", target_word: "単語", word_transcription: "単語の発音", word_translation: "単語の翻訳", sentence: "例文", sentence_translation: "例文の翻訳", deck_source: "デッキのソース", all_texts: "すべてのテキスト", appearance: "外観", theme: "テーマ", accent: "アクセントカラー", typography: "タイポグラフィ", font_size: "文字サイズ", font_family: "フォント", line_spacing: "行間", para_spacing: "段落間隔", text_align: "配置", left: "左揃え", justify: "両端揃え", center: "中央", reader: "リーダー", reader_settings: "リーダー設定", show_translation: "行ごとの翻訳を表示", show_transcription: "発音記号を表示", highlight_vocab: "語彙をハイライト", interface_language: "表示言語", data_backup: "データとバックアップ", storage_status: "ストレージ状態", export_data: "すべてのデータをエクスポート", import_backup: "バックアップをインポート", local_backups: "ローカルバックアップ", no_backups: "バックアップはありません。", tts_management: "音声合成", tts_engine: "優先音声", tts_missing: "この言語の音声がありません", tts_open_settings: "システムのTTS設定を開く", restore: "復元", export_json: "JSONエクスポート", import_json: "JSONインポート", done: "完了", cancel: "キャンセル", save: "保存", next: "次へ", back: "戻る", add_text: "テキストを追加", load_json: "JSONを読み込む", create_step: "ステップで作成", already_in_srs: "デッキにあり", add_to_srs: "デッキに追加", enter_translation: "翻訳を入力...", not_in_dict: "テキスト辞書にありません。翻訳を追加できます：", text_saved: "保存しました！", added_to_srs: "デッキに追加しました", delete_text: "このテキストを削除しますか？", text_deleted: "削除しました", export_done: "エクスポート完了", import_done: "インポート完了", restore_confirm: "このバックアップを復元しますか？現在のデータは置き換えられます。", no_voice: "この言語の音声がインストールされていません。システム設定で言語パックをインストールしてください。", demo_title: "デモ：英語の基本", app_title: "AnchoText", open_dictionary_app: "辞書アプリ", open_online: "オンラインサービス", fallback_no_data: "この単語の辞書データがありません。外部サービスを使用してください：", settings_external: "外部辞書", dict_app: "辞書アプリ", dict_app_custom: "カスタムURLスキーム", online_service: "オンラインサービスURL", save_custom: "保存", missing_word: "辞書に単語が見つかりません", start_quiz: "開始", quiz_back: "戻る", setup_quiz: "カード設定", preset: "プリセット", custom: "カスタム", add_custom: "カスタムを追加", delete: "削除", active: "有効", preview_text: "素早い茶色の狐が怠惰な犬を飛び越える。", preview_trans: "/subayai chairo no kitsune ga taidana inu o tobikoeru/", preview_tgt: "The quick brown fox jumps over the lazy dog." },
-  de: { library: "Bibliothek", read: "Lesen", quiz: "Karten", settings: "Einstellungen", recent_texts: "Letzte Texte", no_texts: "Noch keine Texte. Tippe +, um den ersten hinzuzufügen.", lookup: "Nachschlagen", share: "Teilen", copy: "Kopieren", add_to_study: "Zum Lernen", due_now: "Fällig", total_cards: "Karten gesamt", all: "Alle", show_answer: "Antwort zeigen", again: "Nochmal", hard: "Schwer", good: "Gut", easy: "Leicht", no_cards: "Noch keine Karten. Füge Wörter aus dem Leser hinzu.", all_caught_up: "Alles wiederholt!", deck: "Stapel", card_faces: "Kartenseiten", front: "Vorderseite", back: "Rückseite", target_word: "Wort", word_transcription: "Worttranskription", word_translation: "Wortübersetzung", sentence: "Satz", sentence_translation: "Satzübersetzung", deck_source: "Stapelquelle", all_texts: "Alle Texte", appearance: "Aussehen", theme: "Design", accent: "Akzentfarbe", typography: "Typografie", font_size: "Schriftgröße", font_family: "Schriftart", line_spacing: "Zeilenabstand", para_spacing: "Absatzabstand", text_align: "Ausrichtung", left: "Links", justify: "Blocksatz", center: "Zentriert", reader: "Leser", reader_settings: "Leser-Einstellungen", show_translation: "Zeilenweise Übersetzung zeigen", show_transcription: "Transkription zeigen", highlight_vocab: "Vokabeln hervorheben", interface_language: "Oberflächensprache", data_backup: "Daten & Backup", storage_status: "Speicherstatus", export_data: "Alle Daten exportieren", import_backup: "Backup importieren", local_backups: "Lokale Backups", no_backups: "Noch keine Backups.", tts_management: "Sprachausgabe", tts_engine: "Bevorzugte Stimme", tts_missing: "Keine Stimme für diese Sprache", tts_open_settings: "System-TTS-Einstellungen öffnen", restore: "Wiederherstellen", export_json: "JSON exportieren", import_json: "JSON importieren", done: "Fertig", cancel: "Abbrechen", save: "Speichern", next: "Weiter", back: "Zurück", add_text: "Text hinzufügen", load_json: "JSON laden", create_step: "Schrittweise erstellen", already_in_srs: "Bereits im Stapel", add_to_srs: "Zum Stapel", enter_translation: "Übersetzung eingeben...", not_in_dict: "Nicht im Textwörterbuch. Übersetzung hinzufügen:", text_saved: "Text gespeichert!", added_to_srs: "Zum Stapel hinzugefügt", delete_text: "Diesen Text löschen?", text_deleted: "Text gelöscht", export_done: "Backup exportiert", import_done: "Backup importiert", restore_confirm: "Dieses Backup wiederherstellen? Aktuelle Daten werden ersetzt.", no_voice: "Keine Stimme für diese Sprache installiert. Installiere ein Sprachpaket in den Systemeinstellungen.", demo_title: "Demo: Englisch Grundlagen", app_title: "AnchoText", open_dictionary_app: "Wörterbuch-App", open_online: "Online-Dienst", fallback_no_data: "Keine Wörterbuchdaten für dieses Wort. Nutze einen externen Dienst:", settings_external: "Externe Wörterbücher", dict_app: "Wörterbuch-App", dict_app_custom: "Benutzerdefiniertes URL-Schema", online_service: "Online-Dienst-URL", save_custom: "Speichern", missing_word: "Wort nicht im Wörterbuch gefunden", start_quiz: "Starten", quiz_back: "Zurück", setup_quiz: "Karten einrichten", preset: "Voreinstellung", custom: "Benutzerdefiniert", add_custom: "Benutzerdefiniert hinzufügen", delete: "Löschen", active: "Aktiv", preview_text: "Der schnelle braune Fuchs springt über den faulen Hund.", preview_trans: "/deːɐ̯ ˈʃnɛlə ˈbʁaʊ̯nə fʊks ʃpʁɪŋt ˈyːbɐ deːn ˈfaʊ̯lən hʊnt/", preview_tgt: "The quick brown fox jumps over the lazy dog." }
+  en: { library: "Library", read: "Read", quiz: "Quiz", settings: "Settings", recent_texts: "Recent texts", no_texts: "No texts yet. Tap + to add your first text.", lookup: "Look up", share: "Share", copy: "Copy", add_to_study: "Add to study list", due_now: "Due now", total_cards: "Total cards", all: "All", show_answer: "Show answer", again: "Again", hard: "Difficult", good: "Good", easy: "Easy", no_cards: "No cards yet. Add words from the reader by tapping them.", all_caught_up: "All caught up! No cards due right now.", deck: "Deck", card_faces: "Card faces", front: "Front", back: "Back", target_word: "Word", word_transcription: "Word Transcription", word_translation: "Word Translation", sentence: "Sentence", sentence_translation: "Sentence Translation", deck_source: "Deck source", all_texts: "All texts", appearance: "Appearance", theme: "Theme", accent: "Accent color", typography: "Typography", font_size: "Font size", font_family: "Font family", line_spacing: "Line spacing", para_spacing: "Paragraph spacing", text_align: "Text alignment", left: "Left", justify: "Justify", center: "Center", reader: "Reader", reader_settings: "Reader settings", show_translation: "Show line-by-line translation", show_transcription: "Show transcription in dictionary", highlight_vocab: "Highlight vocabulary words", interface_language: "Interface language", data_backup: "Data & Backup", storage_status: "Storage status", export_data: "Export all data", import_backup: "Import backup", local_backups: "Local Backups", no_backups: "No backups yet.", tts_management: "Text-to-Speech", tts_engine: "Preferred TTS voice", tts_missing: "No voice available for this language", tts_open_settings: "Open system TTS settings", restore: "Restore", export_json: "Export JSON", import_json: "Import JSON", done: "Done", cancel: "Cancel", save: "Save", next: "Next", back: "Back", add_text: "Add Text", load_json: "Load prepared JSON", create_step: "Create step by step", already_in_srs: "Already in SRS deck", add_to_srs: "Add to SRS", enter_translation: "Enter translation...", not_in_dict: "Not in the text dictionary. You can add a translation:", text_saved: "Text saved!", added_to_srs: "Added to SRS deck", delete_text: "Delete this text?", text_deleted: "Text deleted", export_done: "Backup exported", import_done: "Backup imported successfully", restore_confirm: "Restore this backup? Current data will be replaced.", no_voice: "No voice installed for this language. Install a language pack in system settings.", demo_title: "Demo: English Basics", app_title: "AnchoText", open_dictionary_app: "Dictionary app", open_online: "Online service", fallback_no_data: "No dictionary data for this word. Use an external service:", settings_external: "External dictionaries", dict_app: "Dictionary app", dict_app_custom: "Custom URL scheme", online_service: "Online service URL", save_custom: "Save custom", missing_word: "Word not found in dictionary", start_quiz: "Start", quiz_back: "Back", setup_quiz: "Quiz setup", preset: "Preset", custom: "Custom", add_custom: "Add custom", delete: "Delete", active: "Active", preview_text: "The quick brown fox jumps over the lazy dog.", preview_trans: "/ðə kwɪk braʊn fɒks dʒʌmps ˈəʊvə ðə ˈleɪzi dɒɡ/", preview_tgt: "Быстрая коричневая лиса прыгает через ленивую собаку.", reset_section: "Reset to defaults", confirm_reset: "Reset this section to defaults?", add_dictionary: "Add dictionary", edit_dictionary: "Edit dictionary", dict_name: "Name", dict_url: "URL template (use {word}, {lang})", general_appearance: "General & Appearance", text_settings: "Text settings", dictionaries: "Dictionaries", speech_data: "Speech & Data" },
+  ru: { library: "Библиотека", read: "Чтение", quiz: "Карточки", settings: "Настройки", recent_texts: "Недавние тексты", no_texts: "Пока нет текстов. Нажмите +, чтобы добавить первый.", lookup: "Перевод", share: "Поделиться", copy: "Копировать", add_to_study: "В список изучения", due_now: "К повторению", total_cards: "Всего карточек", all: "Все", show_answer: "Показать ответ", again: "Снова", hard: "Сложно", good: "Хорошо", easy: "Легко", no_cards: "Пока нет карточек. Добавляйте слова из режима чтения.", all_caught_up: "Всё повторено! Нет карточек к повторению.", deck: "Колода", card_faces: "Поля карточки", front: "Лицо", back: "Обратная сторона", target_word: "Слово", word_transcription: "Транскрипция слова", word_translation: "Перевод слова", sentence: "Предложение", sentence_translation: "Перевод предложения", deck_source: "Источник колоды", all_texts: "Все тексты", appearance: "Внешний вид", theme: "Тема", accent: "Акцентный цвет", typography: "Типографика", font_size: "Размер шрифта", font_family: "Шрифт", line_spacing: "Межстрочный интервал", para_spacing: "Отступ между абзацами", text_align: "Выравнивание", left: "По левому", justify: "По ширине", center: "По центру", reader: "Чтение", reader_settings: "Настройки чтения", show_translation: "Показывать перевод строк", show_transcription: "Показывать транскрипцию", highlight_vocab: "Подсвечивать изученные слова", interface_language: "Язык интерфейса", data_backup: "Данные и резервные копии", storage_status: "Статус хранилища", export_data: "Экспорт всех данных", import_backup: "Импорт резервной копии", local_backups: "Локальные копии", no_backups: "Резервных копий пока нет.", tts_management: "Синтез речи", tts_engine: "Предпочитаемый голос", tts_missing: "Нет голоса для этого языка", tts_open_settings: "Открыть настройки TTS", restore: "Восстановить", export_json: "Экспорт JSON", import_json: "Импорт JSON", done: "Готово", cancel: "Отмена", save: "Сохранить", next: "Далее", back: "Назад", add_text: "Добавить текст", load_json: "Загрузить готовый JSON", create_step: "Создать пошагово", already_in_srs: "Уже в колоде", add_to_srs: "В колоду", enter_translation: "Введите перевод...", not_in_dict: "Нет в словаре текста. Можно добавить перевод:", text_saved: "Текст сохранён!", added_to_srs: "Добавлено в колоду", delete_text: "Удалить этот текст?", text_deleted: "Текст удалён", export_done: "Копия экспортирована", import_done: "Копия импортирована", restore_confirm: "Восстановить копию? Текущие данные будут заменены.", no_voice: "Нет установленного голоса для этого языка. Установите языковой пакет в настройках системы.", demo_title: "Демо: Английский базовый", app_title: "AnchoText", open_dictionary_app: "Приложение-словарь", open_online: "Онлайн-сервис", fallback_no_data: "Нет данных в словаре для этого слова. Используйте внешний сервис:", settings_external: "Внешние словари", dict_app: "Приложение-словарь", dict_app_custom: "Своя URL-схема", online_service: "URL онлайн-сервиса", save_custom: "Сохранить", missing_word: "Слово не найдено в словаре", start_quiz: "Начать", quiz_back: "Назад", setup_quiz: "Настройка карточек", preset: "Пресет", custom: "Свой", add_custom: "Добавить свой", delete: "Удалить", active: "Активен", preview_text: "Быстрая коричневая лиса прыгает через ленивую собаку.", preview_trans: "/ˈbɨstrəjə kərˈitɕnʲɪvəjə lʲɪˈsa prɨˈɡaɪt tɕɪrʲɪz lʲɪˈnʲivuju sɐˈbakʊ/", preview_tgt: "The quick brown fox jumps over the lazy dog.", reset_section: "Сбросить раздел", confirm_reset: "Сбросить этот раздел к умолчаниям?", add_dictionary: "Добавить словарь", edit_dictionary: "Редактировать словарь", dict_name: "Название", dict_url: "URL-шаблон (используйте {word}, {lang})", general_appearance: "Общее и внешний вид", text_settings: "Настройки текста", dictionaries: "Словари", speech_data: "Речь и данные" },
+  es: { library: "Biblioteca", read: "Leer", quiz: "Tarjetas", settings: "Ajustes", recent_texts: "Textos recientes", no_texts: "Aún no hay textos. Pulsa + para añadir el primero.", lookup: "Buscar", share: "Compartir", copy: "Copiar", add_to_study: "Añadir a estudio", due_now: "Para repasar", total_cards: "Total tarjetas", all: "Todas", show_answer: "Mostrar respuesta", again: "Otra vez", hard: "Difícil", good: "Bien", easy: "Fácil", no_cards: "Aún no hay tarjetas. Añade palabras desde el lector.", all_caught_up: "¡Todo repasado!", deck: "Mazo", card_faces: "Caras de tarjeta", front: "Frente", back: "Reverso", target_word: "Palabra", word_transcription: "Transcripción de la palabra", word_translation: "Traducción de la palabra", sentence: "Oración", sentence_translation: "Traducción de la oración", deck_source: "Fuente del mazo", all_texts: "Todos los textos", appearance: "Apariencia", theme: "Tema", accent: "Color de acento", typography: "Tipografía", font_size: "Tamaño de fuente", font_family: "Fuente", line_spacing: "Interlineado", para_spacing: "Espaciado entre párrafos", text_align: "Alineación", left: "Izquierda", justify: "Justificado", center: "Centro", reader: "Lector", reader_settings: "Ajustes del lector", show_translation: "Mostrar traducción por línea", show_transcription: "Mostrar transcripción", highlight_vocab: "Resaltar vocabulario", interface_language: "Idioma de la interfaz", data_backup: "Datos y copias", storage_status: "Estado del almacenamiento", export_data: "Exportar todos los datos", import_backup: "Importar copia", local_backups: "Copias locales", no_backups: "Aún no hay copias.", tts_management: "Texto a voz", tts_engine: "Voz preferida", tts_missing: "No hay voz para este idioma", tts_open_settings: "Abrir ajustes de TTS del sistema", restore: "Restaurar", export_json: "Exportar JSON", import_json: "Importar JSON", done: "Hecho", cancel: "Cancelar", save: "Guardar", next: "Siguiente", back: "Atrás", add_text: "Añadir texto", load_json: "Cargar JSON preparado", create_step: "Crear paso a paso", already_in_srs: "Ya en el mazo", add_to_srs: "Añadir al mazo", enter_translation: "Introduce traducción...", not_in_dict: "No está en el diccionario del texto. Puedes añadir traducción:", text_saved: "¡Texto guardado!", added_to_srs: "Añadido al mazo", delete_text: "¿Eliminar este texto?", text_deleted: "Texto eliminado", export_done: "Copia exportada", import_done: "Copia importada", restore_confirm: "¿Restaurar copia? Se reemplazarán los datos actuales.", no_voice: "No hay voz instalada para este idioma. Instala un paquete en ajustes del sistema.", demo_title: "Demo: Inglés básico", app_title: "AnchoText", open_dictionary_app: "App de diccionario", open_online: "Servicio en línea", fallback_no_data: "No hay datos de diccionario para esta palabra. Usa un servicio externo:", settings_external: "Diccionarios externos", dict_app: "App de diccionario", dict_app_custom: "Esquema de URL personalizado", online_service: "URL del servicio en línea", save_custom: "Guardar", missing_word: "Palabra no encontrada en el diccionario", start_quiz: "Empezar", quiz_back: "Atrás", setup_quiz: "Configurar tarjetas", preset: "Preajuste", custom: "Personalizado", add_custom: "Añadir personalizado", delete: "Eliminar", active: "Activo", preview_text: "El veloz murciélago hindú comía feliz cardillo y kiwi.", preview_trans: "/el βeˈloθ muɾˈθjelaɣo inˈdu koˈmia feˈliθ kaɾˈdiʎo i ˈkiwi/", preview_tgt: "The quick Hindu bat happily ate cardillo and kiwi.", reset_section: "Restablecer sección", confirm_reset: "¿Restablecer esta sección?", add_dictionary: "Añadir diccionario", edit_dictionary: "Editar diccionario", dict_name: "Nombre", dict_url: "Plantilla URL (use {word}, {lang})", general_appearance: "General y apariencia", text_settings: "Ajustes de texto", dictionaries: "Diccionarios", speech_data: "Voz y datos" },
+  zh: { library: "书库", read: "阅读", quiz: "测验", settings: "设置", recent_texts: "最近阅读", no_texts: "还没有文本。点击 + 添加第一篇。", lookup: "查词", share: "分享", copy: "复制", add_to_study: "加入学习", due_now: "待复习", total_cards: "总卡片", all: "全部", show_answer: "显示答案", again: "重来", hard: "困难", good: "良好", easy: "简单", no_cards: "还没有卡片。在阅读中点击单词添加。", all_caught_up: "全部复习完成！", deck: "卡组", card_faces: "卡片面", front: "正面", back: "背面", target_word: "单词", word_transcription: "单词注音", word_translation: "单词翻译", sentence: "例句", sentence_translation: "例句翻译", deck_source: "卡组来源", all_texts: "全部文本", appearance: "外观", theme: "主题", accent: "强调色", typography: "排版", font_size: "字号", font_family: "字体", line_spacing: "行距", para_spacing: "段落间距", text_align: "对齐", left: "左对齐", justify: "两端对齐", center: "居中", reader: "阅读器", reader_settings: "阅读设置", show_translation: "显示逐行翻译", show_transcription: "显示音标", highlight_vocab: "高亮词汇", interface_language: "界面语言", data_backup: "数据与备份", storage_status: "存储状态", export_data: "导出全部数据", import_backup: "导入备份", local_backups: "本地备份", no_backups: "暂无备份。", tts_management: "语音合成", tts_engine: "首选语音", tts_missing: "此语言没有可用语音", tts_open_settings: "打开系统语音设置", restore: "恢复", export_json: "导出 JSON", import_json: "导入 JSON", done: "完成", cancel: "取消", save: "保存", next: "下一步", back: "返回", add_text: "添加文本", load_json: "加载 JSON", create_step: "分步创建", already_in_srs: "已在卡组中", add_to_srs: "加入卡组", enter_translation: "输入翻译...", not_in_dict: "文本词典中无此词。可添加翻译：", text_saved: "文本已保存！", added_to_srs: "已加入卡组", delete_text: "删除此文本？", text_deleted: "文本已删除", export_done: "备份已导出", import_done: "备份已导入", restore_confirm: "恢复此备份？当前数据将被替换。", no_voice: "此语言未安装语音。请在系统设置中安装语言包。", demo_title: "演示：英语基础", app_title: "AnchoText", open_dictionary_app: "词典应用", open_online: "在线服务", fallback_no_data: "词典中无此词。请使用外部服务：", settings_external: "外部词典", dict_app: "词典应用", dict_app_custom: "自定义 URL 方案", online_service: "在线服务 URL", save_custom: "保存", missing_word: "词典中未找到单词", start_quiz: "开始", quiz_back: "返回", setup_quiz: "卡片设置", preset: "预设", custom: "自定义", add_custom: "添加自定义", delete: "删除", active: "激活", preview_text: "敏捷的棕色狐狸跳过懒惰的狗。", preview_trans: "/mǐnjié de zōngsè húli tiàoguò lǎnduò de gǒu/", preview_tgt: "The quick brown fox jumps over the lazy dog.", reset_section: "重置此节", confirm_reset: "将此节重置为默认值？", add_dictionary: "添加词典", edit_dictionary: "编辑词典", dict_name: "名称", dict_url: "URL 模板（使用 {word}, {lang}）", general_appearance: "常规与外观", text_settings: "文本设置", dictionaries: "词典", speech_data: "语音与数据" },
+  fr: { library: "Bibliothèque", read: "Lire", quiz: "Cartes", settings: "Réglages", recent_texts: "Textes récents", no_texts: "Pas encore de textes. Appuyez sur + pour ajouter le premier.", lookup: "Rechercher", share: "Partager", copy: "Copier", add_to_study: "Ajouter à l'étude", due_now: "À réviser", total_cards: "Total cartes", all: "Toutes", show_answer: "Afficher la réponse", again: "Encore", hard: "Difficile", good: "Bien", easy: "Facile", no_cards: "Pas encore de cartes. Ajoutez des mots depuis le lecteur.", all_caught_up: "Tout est révisé !", deck: "Paquet", card_faces: "Faces des cartes", front: "Recto", back: "Verso", target_word: "Mot", word_transcription: "Transcription du mot", word_translation: "Traduction du mot", sentence: "Phrase", sentence_translation: "Traduction de la phrase", deck_source: "Source du paquet", all_texts: "Tous les textes", appearance: "Apparence", theme: "Thème", accent: "Couleur d'accent", typography: "Typographie", font_size: "Taille de police", font_family: "Police", line_spacing: "Interligne", para_spacing: "Espacement des paragraphes", text_align: "Alignement", left: "Gauche", justify: "Justifié", center: "Centré", reader: "Lecteur", reader_settings: "Réglages du lecteur", show_translation: "Afficher la traduction ligne par ligne", show_transcription: "Afficher la transcription", highlight_vocab: "Surligner le vocabulaire", interface_language: "Langue de l'interface", data_backup: "Données et sauvegardes", storage_status: "État du stockage", export_data: "Exporter toutes les données", import_backup: "Importer une sauvegarde", local_backups: "Sauvegardes locales", no_backups: "Aucune sauvegarde.", tts_management: "Synthèse vocale", tts_engine: "Voix préférée", tts_missing: "Aucune voix pour cette langue", tts_open_settings: "Ouvrir les réglages TTS du système", restore: "Restaurer", export_json: "Exporter JSON", import_json: "Importer JSON", done: "Terminé", cancel: "Annuler", save: "Enregistrer", next: "Suivant", back: "Retour", add_text: "Ajouter un texte", load_json: "Charger un JSON", create_step: "Créer étape par étape", already_in_srs: "Déjà dans le paquet", add_to_srs: "Ajouter au paquet", enter_translation: "Saisir la traduction...", not_in_dict: "Absent du dictionnaire du texte. Ajoutez une traduction :", text_saved: "Texte enregistré !", added_to_srs: "Ajouté au paquet", delete_text: "Supprimer ce texte ?", text_deleted: "Texte supprimé", export_done: "Sauvegarde exportée", import_done: "Sauvegarde importée", restore_confirm: "Restaurer cette sauvegarde ? Les données actuelles seront remplacées.", no_voice: "Aucune voix installée pour cette langue. Installez un pack dans les réglages système.", demo_title: "Démo : Anglais de base", app_title: "AnchoText", open_dictionary_app: "App dictionnaire", open_online: "Service en ligne", fallback_no_data: "Aucune donnée de dictionnaire pour ce mot. Utilisez un service externe :", settings_external: "Dictionnaires externes", dict_app: "App dictionnaire", dict_app_custom: "Schéma d'URL personnalisé", online_service: "URL du service en ligne", save_custom: "Enregistrer", missing_word: "Mot introuvable dans le dictionnaire", start_quiz: "Commencer", quiz_back: "Retour", setup_quiz: "Configurer les cartes", preset: "Préréglage", custom: "Personnalisé", add_custom: "Ajouter personnalisé", delete: "Supprimer", active: "Actif", preview_text: "Le vif renard brun saute par-dessus le chien paresseux.", preview_trans: "/lə vif ʁənaʁ bʁœ̃ sot paʁdəsy lə ʃjɛ̃ paʁɛsø/", preview_tgt: "The quick brown fox jumps over the lazy dog.", reset_section: "Réinitialiser", confirm_reset: "Réinitialiser cette section ?", add_dictionary: "Ajouter un dictionnaire", edit_dictionary: "Modifier le dictionnaire", dict_name: "Nom", dict_url: "Modèle d'URL ({word}, {lang})", general_appearance: "Général et apparence", text_settings: "Réglages du texte", dictionaries: "Dictionnaires", speech_data: "Voix et données" },
+  ja: { library: "ライブラリ", read: "読む", quiz: "クイズ", settings: "設定", recent_texts: "最近のテキスト", no_texts: "テキストがありません。+ を押して追加してください。", lookup: "調べる", share: "共有", copy: "コピー", add_to_study: "学習に追加", due_now: "復習待ち", total_cards: "カード総数", all: "すべて", show_answer: "答えを表示", again: "もう一度", hard: "難しい", good: "普通", easy: "簡単", no_cards: "カードがありません。リーダーで単語をタップして追加してください。", all_caught_up: "すべて復習済みです！", deck: "デッキ", card_faces: "カード面", front: "表", back: "裏", target_word: "単語", word_transcription: "単語の発音", word_translation: "単語の翻訳", sentence: "例文", sentence_translation: "例文の翻訳", deck_source: "デッキのソース", all_texts: "すべてのテキスト", appearance: "外観", theme: "テーマ", accent: "アクセントカラー", typography: "タイポグラフィ", font_size: "文字サイズ", font_family: "フォント", line_spacing: "行間", para_spacing: "段落間隔", text_align: "配置", left: "左揃え", justify: "両端揃え", center: "中央", reader: "リーダー", reader_settings: "リーダー設定", show_translation: "行ごとの翻訳を表示", show_transcription: "発音記号を表示", highlight_vocab: "語彙をハイライト", interface_language: "表示言語", data_backup: "データとバックアップ", storage_status: "ストレージ状態", export_data: "すべてのデータをエクスポート", import_backup: "バックアップをインポート", local_backups: "ローカルバックアップ", no_backups: "バックアップはありません。", tts_management: "音声合成", tts_engine: "優先音声", tts_missing: "この言語の音声がありません", tts_open_settings: "システムのTTS設定を開く", restore: "復元", export_json: "JSONエクスポート", import_json: "JSONインポート", done: "完了", cancel: "キャンセル", save: "保存", next: "次へ", back: "戻る", add_text: "テキストを追加", load_json: "JSONを読み込む", create_step: "ステップで作成", already_in_srs: "デッキにあり", add_to_srs: "デッキに追加", enter_translation: "翻訳を入力...", not_in_dict: "テキスト辞書にありません。翻訳を追加できます：", text_saved: "保存しました！", added_to_srs: "デッキに追加しました", delete_text: "このテキストを削除しますか？", text_deleted: "削除しました", export_done: "エクスポート完了", import_done: "インポート完了", restore_confirm: "このバックアップを復元しますか？現在のデータは置き換えられます。", no_voice: "この言語の音声がインストールされていません。システム設定で言語パックをインストールしてください。", demo_title: "デモ：英語の基本", app_title: "AnchoText", open_dictionary_app: "辞書アプリ", open_online: "オンラインサービス", fallback_no_data: "この単語の辞書データがありません。外部サービスを使用してください：", settings_external: "外部辞書", dict_app: "辞書アプリ", dict_app_custom: "カスタムURLスキーム", online_service: "オンラインサービスURL", save_custom: "保存", missing_word: "辞書に単語が見つかりません", start_quiz: "開始", quiz_back: "戻る", setup_quiz: "カード設定", preset: "プリセット", custom: "カスタム", add_custom: "カスタムを追加", delete: "削除", active: "有効", preview_text: "素早い茶色の狐が怠惰な犬を飛び越える。", preview_trans: "/subayai chairo no kitsune ga taidana inu o tobikoeru/", preview_tgt: "The quick brown fox jumps over the lazy dog.", reset_section: "セクションをリセット", confirm_reset: "このセクションをデフォルトに戻しますか？", add_dictionary: "辞書を追加", edit_dictionary: "辞書を編集", dict_name: "名前", dict_url: "URLテンプレート（{word}, {lang}）", general_appearance: "一般と外観", text_settings: "テキスト設定", dictionaries: "辞書", speech_data: "音声とデータ" },
+  de: { library: "Bibliothek", read: "Lesen", quiz: "Karten", settings: "Einstellungen", recent_texts: "Letzte Texte", no_texts: "Noch keine Texte. Tippe +, um den ersten hinzuzufügen.", lookup: "Nachschlagen", share: "Teilen", copy: "Kopieren", add_to_study: "Zum Lernen", due_now: "Fällig", total_cards: "Karten gesamt", all: "Alle", show_answer: "Antwort zeigen", again: "Nochmal", hard: "Schwer", good: "Gut", easy: "Leicht", no_cards: "Noch keine Karten. Füge Wörter aus dem Leser hinzu.", all_caught_up: "Alles wiederholt!", deck: "Stapel", card_faces: "Kartenseiten", front: "Vorderseite", back: "Rückseite", target_word: "Wort", word_transcription: "Worttranskription", word_translation: "Wortübersetzung", sentence: "Satz", sentence_translation: "Satzübersetzung", deck_source: "Stapelquelle", all_texts: "Alle Texte", appearance: "Aussehen", theme: "Design", accent: "Akzentfarbe", typography: "Typografie", font_size: "Schriftgröße", font_family: "Schriftart", line_spacing: "Zeilenabstand", para_spacing: "Absatzabstand", text_align: "Ausrichtung", left: "Links", justify: "Blocksatz", center: "Zentriert", reader: "Leser", reader_settings: "Leser-Einstellungen", show_translation: "Zeilenweise Übersetzung zeigen", show_transcription: "Transkription zeigen", highlight_vocab: "Vokabeln hervorheben", interface_language: "Oberflächensprache", data_backup: "Daten & Backup", storage_status: "Speicherstatus", export_data: "Alle Daten exportieren", import_backup: "Backup importieren", local_backups: "Lokale Backups", no_backups: "Noch keine Backups.", tts_management: "Sprachausgabe", tts_engine: "Bevorzugte Stimme", tts_missing: "Keine Stimme für diese Sprache", tts_open_settings: "System-TTS-Einstellungen öffnen", restore: "Wiederherstellen", export_json: "JSON exportieren", import_json: "JSON importieren", done: "Fertig", cancel: "Abbrechen", save: "Speichern", next: "Weiter", back: "Zurück", add_text: "Text hinzufügen", load_json: "JSON laden", create_step: "Schrittweise erstellen", already_in_srs: "Bereits im Stapel", add_to_srs: "Zum Stapel", enter_translation: "Übersetzung eingeben...", not_in_dict: "Nicht im Textwörterbuch. Übersetzung hinzufügen:", text_saved: "Text gespeichert!", added_to_srs: "Zum Stapel hinzugefügt", delete_text: "Diesen Text löschen?", text_deleted: "Text gelöscht", export_done: "Backup exportiert", import_done: "Backup importiert", restore_confirm: "Dieses Backup wiederherstellen? Aktuelle Daten werden ersetzt.", no_voice: "Keine Stimme für diese Sprache installiert. Installiere ein Sprachpaket in den Systemeinstellungen.", demo_title: "Demo: Englisch Grundlagen", app_title: "AnchoText", open_dictionary_app: "Wörterbuch-App", open_online: "Online-Dienst", fallback_no_data: "Keine Wörterbuchdaten für dieses Wort. Nutze einen externen Dienst:", settings_external: "Externe Wörterbücher", dict_app: "Wörterbuch-App", dict_app_custom: "Benutzerdefiniertes URL-Schema", online_service: "Online-Dienst-URL", save_custom: "Speichern", missing_word: "Wort nicht im Wörterbuch gefunden", start_quiz: "Starten", quiz_back: "Zurück", setup_quiz: "Karten einrichten", preset: "Voreinstellung", custom: "Benutzerdefiniert", add_custom: "Benutzerdefiniert hinzufügen", delete: "Löschen", active: "Aktiv", preview_text: "Der schnelle braune Fuchs springt über den faulen Hund.", preview_trans: "/deːɐ̯ ˈʃnɛlə ˈbʁaʊ̯nə fʊks ʃpʁɪŋt ˈyːbɐ deːn ˈfaʊ̯lən hʊnt/", preview_tgt: "The quick brown fox jumps over the lazy dog.", reset_section: "Abschnitt zurücksetzen", confirm_reset: "Diesen Abschnitt zurücksetzen?", add_dictionary: "Wörterbuch hinzufügen", edit_dictionary: "Wörterbuch bearbeiten", dict_name: "Name", dict_url: "URL-Vorlage ({word}, {lang})", general_appearance: "Allgemein & Aussehen", text_settings: "Texteinstellungen", dictionaries: "Wörterbücher", speech_data: "Sprache & Daten" }
 };
 
 function t(key) {
@@ -47,6 +43,18 @@ const ONLINE_PRESETS = [
   { id: "reverso", name: "Reverso Context", url: "https://context.reverso.net/translation/{src}-{tgt}/{word}" },
   { id: "promt", name: "PROMT.One", url: "https://www.translate.ru/translation/{src}-{tgt}/{word}" }
 ];
+
+/* ---------- Defaults for per-section reset ---------- */
+const DEFAULTS = {
+  general: { theme: "amoled", accent: "#3B82F6", uiLang: "en" },
+  text: {
+    fontSize: 21, fontFamily: "serif", lineHeight: 1.7, paraSpacing: 22, textAlign: "left",
+    showTranslation: true, showTranscription: true, highlightVocabulary: true,
+    showPinyin: true, showRomaja: true, showRomaji: true, showHiragana: true
+  },
+  dict: { externalDictAppPreset: "google", externalWebPreset: "google", externalDictAppCustom: [], externalWebCustom: [] },
+  speech: { ttsVoiceURI: "", speed: 1 }
+};
 
 /* ---------- DB ---------- */
 class DB {
@@ -101,8 +109,8 @@ const state = {
   settings: {
     theme: "amoled",
     accent: "#3B82F6",
-    fontSize: 18,
-    fontFamily: "sans",
+    fontSize: 21,
+    fontFamily: "serif",
     lineHeight: 1.7,
     paraSpacing: 22,
     textAlign: "left",
@@ -199,13 +207,27 @@ const Settings = {
     document.body.dataset.theme = state.settings.theme;
     const root = document.documentElement.style;
     root.setProperty("--accent-color", state.settings.accent);
-    root.setProperty("--font-size", state.settings.fontSize + "px");
+    // Reader-scoped typography — never affects UI
+    root.setProperty("--reader-font-size", state.settings.fontSize + "px");
     root.setProperty("--line-height", state.settings.lineHeight);
     root.setProperty("--para-spacing", state.settings.paraSpacing + "px");
     root.setProperty("--text-align", state.settings.textAlign);
-    const families = { sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', serif: 'Georgia, "Times New Roman", serif', mono: '"SF Mono", Menlo, Consolas, monospace' };
-    root.setProperty("--font-family", families[state.settings.fontFamily] || families.sans);
+    const families = {
+      sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      serif: 'Georgia, "Times New Roman", serif',
+      mono: '"SF Mono", Menlo, Consolas, monospace'
+    };
+    root.setProperty("--reader-font-family", families[state.settings.fontFamily] || families.serif);
     applyI18n();
+  },
+  async resetSection(section) {
+    const defs = DEFAULTS[section];
+    if (!defs) return;
+    for (const [k, v] of Object.entries(defs)) {
+      state.settings[k] = v;
+      await state.db.put("settings", { key: k, value: v });
+    }
+    this.apply();
   }
 };
 
@@ -452,6 +474,7 @@ const Reader = {
     this.updateProgress();
     this.updatePlayIcon();
     this.updateSpeedBtn();
+    this.syncBottomBar();
     $(".reader-top").style.display = "flex";
   },
 
@@ -472,7 +495,6 @@ const Reader = {
     const knownWords = new Set(state.cards.filter(c => c.src === this.text.src).map(c => c.word.toLowerCase()));
     const lang = this.text.src;
 
-    // Determine which transcription layers to show
     const showIpa = state.settings.showTranscription;
     const showPinyin = state.settings.showPinyin;
     const showRomaja = state.settings.showRomaja;
@@ -489,14 +511,12 @@ const Reader = {
         return `<span class="${cls}" data-word="${esc(key)}" data-raw="${esc(tok.text)}" data-si="${i}" data-ti="${ti}">${esc(tok.text)}</span>`;
       }).join("");
 
-      // Choose transcription to show for this phrase
       let transcription = "";
       if (lang === "zh" && showPinyin) transcription = this.findTranscription(tokens);
       else if (lang === "ko" && showRomaja) transcription = this.findTranscription(tokens);
       else if (lang === "ja" && (showRomaji || showHiragana)) transcription = this.findTranscription(tokens);
       else if (showIpa) transcription = this.findTranscription(tokens);
 
-      // For Japanese, could add second chip. We keep one line for simplicity; chips toggle overall layer.
       const transLine = transcription ? `<div class="trans-block">${esc(transcription)}</div>` : "";
       const transTgt = state.settings.showTranslation ? `<div class="translation">${esc(s.tgt)}</div>` : "";
 
@@ -510,6 +530,8 @@ const Reader = {
     }).join("");
 
     container.innerHTML = html;
+    // Apply highlight class based on global setting (fixes highlight rendering)
+    container.classList.toggle("highlight-active", !!state.settings.highlightVocabulary);
 
     $$(".word", container).forEach(el => {
       el.addEventListener("click", (e) => {
@@ -563,7 +585,7 @@ const Reader = {
     const toggles = $("#text-toggles");
     const chips = [];
 
-    const langSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-languages preview-icon"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`;
+    const langSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="preview-icon"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>`;
 
     chips.push(`<button class="toggle-chip ${state.settings.showTranslation ? "active" : ""}" data-toggle="translation" aria-label="Translation">${langSvg}</button>`);
 
@@ -590,6 +612,39 @@ const Reader = {
     await Settings.save(key, !state.settings[key]);
     this.render();
     this.renderPlayerBar();
+    this.syncBottomBar();
+  },
+
+  // === Bottom-bar tools (Task 1.3) ===
+  async toggleTranslation() {
+    await Settings.save("showTranslation", !state.settings.showTranslation);
+    this.render(); this.renderPlayerBar(); this.syncBottomBar();
+  },
+  async toggleTranscription() {
+    const lang = this.text?.src;
+    const key = lang === "zh" ? "showPinyin"
+              : lang === "ko" ? "showRomaja"
+              : lang === "ja" ? "showRomaji"
+              : "showTranscription";
+    await Settings.save(key, !state.settings[key]);
+    this.render(); this.renderPlayerBar(); this.syncBottomBar();
+  },
+  async toggleHighlight() {
+    await Settings.save("highlightVocabulary", !state.settings.highlightVocabulary);
+    this.render();
+    this.syncBottomBar();
+  },
+  syncBottomBar() {
+    const s = state.settings;
+    const lang = this.text?.src;
+    $("#btn-translation")?.classList.toggle("active", s.showTranslation);
+    const trKey = lang === "zh" ? "showPinyin"
+                : lang === "ko" ? "showRomaja"
+                : lang === "ja" ? "showRomaji"
+                : "showTranscription";
+    $("#btn-transcription")?.classList.toggle("active", s[trKey]);
+    $("#btn-highlight")?.classList.toggle("active", s.highlightVocabulary);
+    $("#reader-content")?.classList.toggle("highlight-active", s.highlightVocabulary);
   },
 
   highlightPhrase(idx) {
@@ -719,7 +774,6 @@ const TTS = {
       linux: "Install speech-dispatcher and voices via your package manager (e.g. espeak-ng, speech-dispatcher)"
     };
 
-    // Try deep-links per platform
     let deepLink = null;
     if (isAndroid) deepLink = "intent:#Intent;action=com.android.settings.TTS_SETTINGS;end";
     if (isIOS) deepLink = "App-Prefs:TextToSpeech";
@@ -729,7 +783,6 @@ const TTS = {
       catch { try { window.open(deepLink, "_blank"); } catch {} }
     }
 
-    // Always show fallback instructions
     let msg = "";
     if (isAndroid) msg = instructions.android;
     else if (isIOS) msg = instructions.ios;
@@ -822,7 +875,8 @@ const FallbackMenu = {
     return template
       .replace(/\{word\}/g, encodeURIComponent(this._word))
       .replace(/\{src\}/g, encodeURIComponent(this._lang))
-      .replace(/\{tgt\}/g, encodeURIComponent(this._tgt));
+      .replace(/\{tgt\}/g, encodeURIComponent(this._tgt))
+      .replace(/\{lang\}/g, encodeURIComponent(this._tgt));
   },
   getDictAppUrl() {
     const custom = (state.settings.externalDictAppCustom || []).find(c => c.id === state.settings.externalDictAppPreset);
@@ -957,26 +1011,36 @@ const Quiz = {
       </div>
     ` : "";
 
-    const faceOptions = [
-      { key: "word", label: t("target_word") },
-      { key: "transcription", label: t("word_transcription") },
-      { key: "translation", label: t("word_translation") },
-      { key: "example", label: t("sentence") },
-      { key: "exampleTranslation", label: t("sentence_translation") }
-    ];
+    // === Task 2.3: parallel 2-column chip card-faces selector ===
+    const faceLabels = {
+      word: t("target_word"),
+      transcription: t("word_transcription"),
+      translation: t("word_translation"),
+      example: t("sentence"),
+      exampleTranslation: t("sentence_translation")
+    };
     const frontFields = state.settings.frontFields || ["word"];
     const backFields = state.settings.backFields || ["transcription", "translation", "example", "exampleTranslation"];
+
+    const renderChips = (fields, prefix) => Object.entries(faceLabels).map(([k, label]) => {
+      const on = fields.includes(k);
+      return `<button class="face-chip ${on ? "active" : ""}" data-face="${prefix}" data-key="${k}" type="button">
+        <span class="chip-prefix">${on ? "✓" : "○"}</span>${esc(label)}
+      </button>`;
+    }).join("");
 
     const faceSettingsHtml = `
       <div class="flashcard-settings">
         <div class="flashcard-settings-title">${esc(t("card_faces"))}</div>
-        <div style="margin-bottom:8px;"><strong style="font-size:13px;">${esc(t("front"))}:</strong></div>
-        <div class="checkbox-row">
-          ${faceOptions.map(o => `<label><input type="checkbox" class="front-field-cb" value="${o.key}" ${frontFields.includes(o.key) ? "checked" : ""} /> ${esc(o.label)}</label>`).join("")}
-        </div>
-        <div style="margin:10px 0 8px;"><strong style="font-size:13px;">${esc(t("back"))}:</strong></div>
-        <div class="checkbox-row">
-          ${faceOptions.map(o => `<label><input type="checkbox" class="back-field-cb" value="${o.key}" ${backFields.includes(o.key) ? "checked" : ""} /> ${esc(o.label)}</label>`).join("")}
+        <div class="face-columns">
+          <div class="face-col">
+            <div class="face-col-head">${esc(t("front"))}</div>
+            ${renderChips(frontFields, "front")}
+          </div>
+          <div class="face-col">
+            <div class="face-col-head">${esc(t("back"))}</div>
+            ${renderChips(backFields, "back")}
+          </div>
         </div>
       </div>
     `;
@@ -1011,16 +1075,16 @@ const Quiz = {
         this.render();
       });
     });
-    $$(".front-field-cb", container).forEach(cb => {
-      cb.addEventListener("change", async () => {
-        const vals = $$(".front-field-cb").filter(x => x.checked).map(x => x.value);
-        await Settings.save("frontFields", vals.length ? vals : ["word"]); this.render();
-      });
-    });
-    $$(".back-field-cb", container).forEach(cb => {
-      cb.addEventListener("change", async () => {
-        const vals = $$(".back-field-cb").filter(x => x.checked).map(x => x.value);
-        await Settings.save("backFields", vals.length ? vals : ["translation"]); this.render();
+    // === Parallel chip selector bindings ===
+    $$(".face-chip", container).forEach(chip => {
+      chip.addEventListener("click", async () => {
+        const group = chip.dataset.face === "front" ? "frontFields" : "backFields";
+        const key = chip.dataset.key;
+        const cur = new Set(state.settings[group]);
+        cur.has(key) ? cur.delete(key) : cur.add(key);
+        const fallback = group === "frontFields" ? ["word"] : ["translation"];
+        await Settings.save(group, cur.size ? [...cur] : fallback);
+        this.render();
       });
     });
   },
@@ -1034,6 +1098,7 @@ const Quiz = {
     this.renderActive();
   },
 
+  // === Task 3: single-container review card, zero layout shift ===
   renderActive() {
     $("#quiz-setup").hidden = true;
     const active = $("#quiz-active");
@@ -1043,61 +1108,88 @@ const Quiz = {
     if (!card) { this.backToSetup(); return; }
     const total = state.quiz.queue.length;
     const idx = state.quiz.queue.findIndex(c => c.id === card.id);
-    const progressPct = total ? Math.round(((idx + 1) / total) * 100) : 0;
+    const pct = total ? Math.round(((idx + 1) / total) * 100) : 0;
 
-    const frontFields = state.settings.frontFields || ["word"];
-    const backFields = state.settings.backFields || ["transcription", "translation", "example", "exampleTranslation"];
+    const s = state.settings;
+    const front = s.frontFields || ["word"];
+    const back = s.backFields || ["transcription","translation","example","exampleTranslation"];
+    const revealed = state.quiz.revealed;
 
-    const renderField = (field) => {
-      if (field === "word") return `<div class="flashcard-word">${esc(card.word)}</div>`;
-      if (field === "transcription" && card.transcription) return `<div class="flashcard-transcription">[${esc(card.transcription)}]</div>`;
-      if (field === "translation") return `<div class="flashcard-translation">${esc(card.translation)}</div>`;
-      if (field === "example" && card.example) return `<div class="flashcard-example">${esc(card.example)}</div>`;
-      if (field === "exampleTranslation" && card.exampleTranslation) return `<div class="flashcard-example">${esc(card.exampleTranslation)}</div>`;
-      return "";
+    const slot = (html, backOnly) => {
+      const visible = !backOnly || revealed;
+      return `<div class="card-slot ${backOnly ? "back-slot" : ""} ${visible ? "show" : ""}">${html}</div>`;
     };
 
-    const frontHtml = frontFields.map(renderField).join("");
-    const backHtml = backFields.map(renderField).join("");
+    const wordHtml = `
+      <div class="word-row">
+        <span class="card-word">${esc(card.word)}</span>
+        <button class="card-audio" id="quiz-speak" aria-label="Speak" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+      </div>`;
+
+    // front-only word, back-only transcription/translation/example
+    const wordOnFront = front.includes("word");
+    const trOnBack = back.includes("transcription") && !front.includes("transcription");
+    const transOnBack = back.includes("translation") && !front.includes("translation");
+    const exOnBack = (back.includes("example") || back.includes("exampleTranslation")) && !front.includes("example") && !front.includes("exampleTranslation");
 
     active.innerHTML = `
       <div class="quiz-active-header">
-        <button class="icon-btn quiz-back" id="quiz-back-btn" aria-label="Back">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        <button class="icon-btn quiz-back" id="quiz-back-btn" aria-label="Back" type="button">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
         </button>
-        <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${progressPct}%"></div></div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
       </div>
-      <div class="flashcard">
-        <div class="flashcard-lang">${esc(langName(card.src))} → ${esc(langName(card.tgt))}</div>
-        ${frontHtml}
-        <button class="icon-btn" id="quiz-speak" aria-label="Speak">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
-        </button>
-        ${state.quiz.revealed ? `<div class="flashcard-divider">${backHtml}</div>` : ""}
+
+      <div class="review-card" id="review-card">
+        <div class="card-lang">${esc(langName(card.src))} → ${esc(langName(card.tgt))}</div>
+
+        ${wordOnFront ? slot(wordHtml, false) : ""}
+        ${trOnBack && card.transcription ? slot(`<div class="card-transcription">/${esc(card.transcription)}/</div>`, true) : ""}
+        <div class="card-divider"></div>
+        ${transOnBack ? slot(`<div class="card-translation">${esc(card.translation)}</div>`, true) : ""}
+        ${exOnBack ? slot(`
+          <div class="card-example-block">
+            ${card.example ? `<div class="card-example">${esc(card.example)}</div>` : ""}
+            ${card.exampleTranslation ? `<div class="card-example-tgt">${esc(card.exampleTranslation)}</div>` : ""}
+          </div>`, true) : ""}
+
+        <div class="flip-hint ${revealed ? "hidden" : ""}">${esc(t("show_answer"))}</div>
       </div>
-      ${state.quiz.revealed ? `
-        <div class="answer-buttons">
-          <button class="answer-btn again" data-quality="0">${esc(t("again"))}</button>
-          <button class="answer-btn hard" data-quality="3">${esc(t("hard"))}</button>
-          <button class="answer-btn good" data-quality="4">${esc(t("good"))}</button>
-          <button class="answer-btn easy" data-quality="5">${esc(t("easy"))}</button>
+
+      ${revealed ? `
+        <div class="srs-bar">
+          <button class="srs-btn srs-again" data-quality="0" type="button">${esc(t("again"))}</button>
+          <button class="srs-btn srs-hard" data-quality="3" type="button">${esc(t("hard"))}</button>
+          <button class="srs-btn srs-good" data-quality="4" type="button">${esc(t("good"))}</button>
+          <button class="srs-btn srs-easy" data-quality="5" type="button">${esc(t("easy"))}</button>
         </div>
-      ` : `<div class="answer-buttons" style="grid-template-columns:1fr;"><button class="btn btn-primary" id="quiz-reveal" style="padding:16px;">${esc(t("show_answer"))}</button></div>`}
+      ` : `<button class="btn btn-primary reveal-btn" id="quiz-reveal" type="button">${esc(t("show_answer"))}</button>`}
     `;
 
-    $("#quiz-back-btn")?.addEventListener("click", () => this.backToSetup());
-    $("#quiz-speak")?.addEventListener("click", () => {
+    // Event isolation: audio does not flip the card
+    $("#quiz-speak")?.addEventListener("click", (e) => {
+      e.stopPropagation();
       if (!Speech.hasVoice(card.src)) { Reader.promptTTSInstall(card.src); return; }
       Speech.speak(card.word, card.src, { rate: 0.85 });
     });
+    $("#review-card")?.addEventListener("click", (e) => {
+      if (e.target.closest("#quiz-speak")) return;
+      if (!state.quiz.revealed) { state.quiz.revealed = true; this.renderActive(); }
+    });
     $("#quiz-reveal")?.addEventListener("click", () => { state.quiz.revealed = true; this.renderActive(); });
-    $$(".answer-btn", active).forEach(btn => {
+    $("#quiz-back-btn")?.addEventListener("click", () => this.backToSetup());
+    $$(".srs-btn", active).forEach(btn => {
       btn.addEventListener("click", async () => {
         const q = parseInt(btn.dataset.quality, 10);
         const updated = SM2.review(card, q);
         await state.db.put("cards", updated);
-        const idx = state.quiz.queue.findIndex(c => c.id === card.id);
-        if (idx >= 0) state.quiz.queue[idx] = updated;
+        const i = state.quiz.queue.findIndex(c => c.id === card.id);
+        if (i >= 0) state.quiz.queue[i] = updated;
         await Backup.snapshot("srs-review");
         this.nextCard();
       });
@@ -1162,6 +1254,7 @@ const Quiz = {
 
 /* ============================================================
    READER SETTINGS POPOVER (compact, live preview)
+   Theme & display toggles removed per Task 1.1
    ============================================================ */
 const ReaderSettings = {
   open() {
@@ -1174,17 +1267,7 @@ const ReaderSettings = {
   render() {
     const body = $("#rsp-body");
     const s = state.settings;
-    const langs = ["en", "ru", "es", "zh", "fr", "ja", "de"];
-    const langNames = { en: "English", ru: "Русский", es: "Español", zh: "中文", fr: "Français", ja: "日本語", de: "Deutsch" };
-    const themes = [{ key: "light", label: "Light" }, { key: "sepia", label: "Sepia" }, { key: "dark", label: "Dark" }, { key: "amoled", label: "AMOLED" }];
-
     body.innerHTML = `
-      <div class="field" style="margin-bottom:10px;">
-        <label>${esc(t("theme"))}</label>
-        <div class="theme-toggle">
-          ${themes.map(th => `<button class="theme-btn ${s.theme === th.key ? "selected" : ""}" data-rtheme="${th.key}">${th.label}</button>`).join("")}
-        </div>
-      </div>
       <div class="field" style="margin-bottom:10px;">
         <label>${esc(t("font_size"))}: <span id="rsp-fs-val">${s.fontSize}px</span></label>
         <input type="range" min="14" max="32" step="1" value="${s.fontSize}" id="rsp-font-size" />
@@ -1204,34 +1287,16 @@ const ReaderSettings = {
       <div class="field" style="margin-bottom:10px;">
         <label>${esc(t("text_align"))}</label>
         <div class="align-buttons">
-          <button class="align-btn ${s.textAlign === "left" ? "selected" : ""}" data-ralign="left" title="${esc(t("left"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg></button>
-          <button class="align-btn ${s.textAlign === "justify" ? "selected" : ""}" data-ralign="justify" title="${esc(t("justify"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg></button>
-          <button class="align-btn ${s.textAlign === "center" ? "selected" : ""}" data-ralign="center" title="${esc(t("center"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg></button>
+          <button class="align-btn ${s.textAlign === "left" ? "selected" : ""}" data-ralign="left" type="button" title="${esc(t("left"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg></button>
+          <button class="align-btn ${s.textAlign === "justify" ? "selected" : ""}" data-ralign="justify" type="button" title="${esc(t("justify"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg></button>
+          <button class="align-btn ${s.textAlign === "center" ? "selected" : ""}" data-ralign="center" type="button" title="${esc(t("center"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg></button>
         </div>
-      </div>
-      <div class="settings-item" style="padding:8px 0;border:none;background:transparent;">
-        <div class="settings-item-label" style="font-size:14px;">${esc(t("show_translation"))}</div>
-        <label class="switch"><input type="checkbox" id="rsp-show-trans" ${s.showTranslation ? "checked" : ""} /><span class="switch-track"></span></label>
-      </div>
-      <div class="settings-item" style="padding:8px 0;border:none;background:transparent;">
-        <div class="settings-item-label" style="font-size:14px;">${esc(t("show_transcription"))}</div>
-        <label class="switch"><input type="checkbox" id="rsp-show-tr" ${s.showTranscription ? "checked" : ""} /><span class="switch-track"></span></label>
-      </div>
-      <div class="settings-item" style="padding:8px 0;border:none;background:transparent;">
-        <div class="settings-item-label" style="font-size:14px;">${esc(t("highlight_vocab"))}</div>
-        <label class="switch"><input type="checkbox" id="rsp-show-vocab" ${s.highlightVocabulary ? "checked" : ""} /><span class="switch-track"></span></label>
       </div>
     `;
     this.bind();
   },
 
   bind() {
-    $$("[data-rtheme]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        await Settings.save("theme", btn.dataset.rtheme);
-        $$("[data-rtheme]").forEach(b => b.classList.toggle("selected", b === btn));
-      });
-    });
     $("#rsp-font-size")?.addEventListener("input", (e) => {
       Settings.save("fontSize", parseInt(e.target.value, 10));
       $("#rsp-fs-val").textContent = e.target.value + "px";
@@ -1250,20 +1315,12 @@ const ReaderSettings = {
         Reader.render();
       });
     });
-    $("#rsp-show-trans")?.addEventListener("change", (e) => {
-      Settings.save("showTranslation", e.target.checked);
-      Reader.render(); Reader.renderPlayerBar();
-    });
-    $("#rsp-show-tr")?.addEventListener("change", (e) => {
-      Settings.save("showTranscription", e.target.checked);
-      Reader.render(); Reader.renderPlayerBar();
-    });
-    $("#rsp-show-vocab")?.addEventListener("change", (e) => { Settings.save("highlightVocabulary", e.target.checked); Reader.render(); });
   }
 };
 
 /* ============================================================
    SETTINGS UI (grouped, live preview, presets)
+   Task 4: section cards with per-section Reset
    ============================================================ */
 const SettingsUI = {
   async render() {
@@ -1278,204 +1335,207 @@ const SettingsUI = {
     const voiceOptions = state.speech.voices.slice(0, 50);
     const s = state.settings;
 
-    container.innerHTML = `
-      <!-- 1. Language -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("interface_language"))}</div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("interface_language"))}</div>
-          <select id="ui-lang-select" style="max-width:50%;">
-            ${langs.map(l => `<option value="${l}" ${s.uiLang === l ? "selected" : ""}>${langNames[l]}</option>`).join("")}
-          </select>
-        </div>
-      </div>
+    const resetIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>`;
+    const sectionHeader = (title, resetKey) => `
+      <div class="section-header">
+        <div class="settings-section-title">${esc(title)}</div>
+        <button class="reset-btn" data-reset="${resetKey}" aria-label="${esc(t("reset_section"))}" title="${esc(t("reset_section"))}">${resetIcon}</button>
+      </div>`;
 
-      <!-- 2. Appearance -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("appearance"))}</div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("theme"))}</div>
-          <div class="theme-toggle">
-            ${themes.map(th => `<button class="theme-btn ${s.theme === th.key ? "selected" : ""}" data-theme="${th.key}">${th.label}</button>`).join("")}
+    // === Section 1: General & Appearance ===
+    const generalSection = `
+      <div class="settings-section" data-section="general">
+        ${sectionHeader(t("general_appearance"), "general")}
+        <div class="section-body">
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("interface_language"))}</div>
+            <select id="ui-lang-select">
+              ${langs.map(l => `<option value="${l}" ${s.uiLang === l ? "selected" : ""}>${langNames[l]}</option>`).join("")}
+            </select>
           </div>
-        </div>
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("accent"))}</div>
-          <div class="color-row">
-            ${accents.map(c => `<div class="color-dot ${s.accent === c ? "selected" : ""}" style="background:${c}" data-accent="${c}"></div>`).join("")}
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Typography with live preview -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("typography"))}</div>
-        <div class="live-preview">
-          <div class="preview-original">${esc(t("preview_text"))}</div>
-          ${s.showTranscription ? `<div class="preview-trans">${esc(t("preview_trans"))}</div>` : ""}
-          ${s.showTranslation ? `<div class="preview-tgt">${esc(t("preview_tgt"))}</div>` : ""}
-          <div style="margin-top:6px;">
-            <span class="preview-word highlight">${esc(t("preview_text").split(" ")[0])}</span>
-            <span style="color:var(--text-2);font-size:12px;"> ← ${s.highlightVocabulary ? "highlight" : "no highlight"}</span>
-          </div>
-        </div>
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("font_size"))}: <span id="sp-fs-val">${s.fontSize}px</span></div>
-          <input type="range" min="14" max="32" step="1" value="${s.fontSize}" id="font-size-range" />
-        </div>
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("line_spacing"))}: <span id="sp-lh-val">${s.lineHeight}</span></div>
-          <input type="range" min="1.2" max="2.4" step="0.1" value="${s.lineHeight}" id="line-height-range" />
-        </div>
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("para_spacing"))}: <span id="sp-ps-val">${s.paraSpacing}px</span></div>
-          <input type="range" min="8" max="48" step="2" value="${s.paraSpacing}" id="para-spacing-range" />
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("font_family"))}</div>
-          <select id="font-family-select" style="max-width:50%;">
-            <option value="sans" ${s.fontFamily === "sans" ? "selected" : ""}>System Sans</option>
-            <option value="serif" ${s.fontFamily === "serif" ? "selected" : ""}>Serif</option>
-            <option value="mono" ${s.fontFamily === "mono" ? "selected" : ""}>Monospace</option>
-          </select>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("text_align"))}</div>
-          <div class="align-buttons">
-            <button class="align-btn ${s.textAlign === "left" ? "selected" : ""}" data-align="left" title="${esc(t("left"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg></button>
-            <button class="align-btn ${s.textAlign === "justify" ? "selected" : ""}" data-align="justify" title="${esc(t("justify"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg></button>
-            <button class="align-btn ${s.textAlign === "center" ? "selected" : ""}" data-align="center" title="${esc(t("center"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg></button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Reader text layers -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("reader"))}</div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("show_translation"))}</div>
-          <label class="switch"><input type="checkbox" id="toggle-translation" ${s.showTranslation ? "checked" : ""} /><span class="switch-track"></span></label>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("show_transcription"))}</div>
-          <label class="switch"><input type="checkbox" id="toggle-transcription" ${s.showTranscription ? "checked" : ""} /><span class="switch-track"></span></label>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("highlight_vocab"))}</div>
-          <label class="switch"><input type="checkbox" id="toggle-vocab" ${s.highlightVocabulary ? "checked" : ""} /><span class="switch-track"></span></label>
-        </div>
-      </div>
-
-      <!-- 5. External dictionaries -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("settings_external"))}</div>
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label" style="margin-bottom:6px;">${esc(t("dict_app"))}</div>
-          <div class="preset-list" id="dict-presets">
-            ${DICT_APP_PRESETS.map(p => `
-              <div class="preset-row ${s.externalDictAppPreset === p.id ? "active" : ""}" data-preset="dict" data-id="${p.id}">
-                <span class="preset-name">${esc(p.name)}</span>
-                <span class="preset-url">${esc(p.url)}</span>
-              </div>
-            `).join("")}
-            ${(s.externalDictAppCustom || []).map(c => `
-              <div class="preset-row ${s.externalDictAppPreset === c.id ? "active" : ""}" data-preset="dict" data-id="${c.id}" data-custom="1">
-                <span class="preset-name">${esc(c.name)} ${t("custom")}</span>
-                <span class="preset-url">${esc(c.url)}</span>
-                <button class="icon-btn-sm" data-del-preset="${c.id}" data-del-type="dict" aria-label="Delete">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                </button>
-              </div>
-            `).join("")}
-          </div>
-          <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px;">
-            <input id="dict-custom-url" placeholder="https://...{word}..." />
-            <button class="btn btn-secondary" id="dict-add-custom" style="padding:8px 12px;">${esc(t("add_custom"))}</button>
-          </div>
-        </div>
-
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label" style="margin-bottom:6px;">${esc(t("online_service"))}</div>
-          <div class="preset-list" id="web-presets">
-            ${ONLINE_PRESETS.map(p => `
-              <div class="preset-row ${s.externalWebPreset === p.id ? "active" : ""}" data-preset="web" data-id="${p.id}">
-                <span class="preset-name">${esc(p.name)}</span>
-                <span class="preset-url">${esc(p.url)}</span>
-              </div>
-            `).join("")}
-            ${(s.externalWebCustom || []).map(c => `
-              <div class="preset-row ${s.externalWebPreset === c.id ? "active" : ""}" data-preset="web" data-id="${c.id}" data-custom="1">
-                <span class="preset-name">${esc(c.name)} ${t("custom")}</span>
-                <span class="preset-url">${esc(c.url)}</span>
-                <button class="icon-btn-sm" data-del-preset="${c.id}" data-del-type="web" aria-label="Delete">
-                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
-                </button>
-              </div>
-            `).join("")}
-          </div>
-          <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px;">
-            <input id="web-custom-url" placeholder="https://...{word}..." />
-            <button class="btn btn-secondary" id="web-add-custom" style="padding:8px 12px;">${esc(t("add_custom"))}</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. TTS -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("tts_management"))}</div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("tts_engine"))}</div>
-          <select id="tts-voice-select" style="max-width:60%;">
-            <option value="">Auto</option>
-            ${voiceOptions.map(v => `<option value="${esc(v.voiceURI)}" ${s.ttsVoiceURI === v.voiceURI ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
-          </select>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("tts_open_settings"))}</div>
-          <button class="btn btn-ghost" id="tts-open-system" style="flex:0 0 auto;padding:8px 12px;">${esc(t("tts_open_settings"))}</button>
-        </div>
-        ${!state.speech.voices.length ? `<div class="settings-item"><div class="settings-item-sub">${esc(t("no_voice"))}</div></div>` : ""}
-      </div>
-
-      <!-- 7. Data & backup -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("data_backup"))}</div>
-        <div class="settings-item" style="flex-direction:column;align-items:stretch;">
-          <div class="settings-item-label">${esc(t("storage_status"))}</div>
-          <div class="settings-item-sub">
-            Persistent: <strong style="color:${persistActive ? "#10B981" : "#F59E0B"}">${persistActive ? "Active" : "Inactive"}</strong><br/>
-            ${usage.used} / ${usage.quota} (${usage.percent}%)
-          </div>
-          <div class="storage-bar"><div class="storage-fill" style="width:${usage.percent}%"></div></div>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("export_data"))}</div>
-          <button class="btn btn-primary" id="btn-export" style="flex:0 0 auto;padding:10px 16px;">${esc(t("export_json"))}</button>
-        </div>
-        <div class="settings-item">
-          <div class="settings-item-label">${esc(t("import_backup"))}</div>
-          <button class="btn btn-secondary" id="btn-import" style="flex:0 0 auto;padding:10px 16px;">${esc(t("import_json"))}</button>
-          <input type="file" id="import-file" accept=".json,application/json" hidden />
-        </div>
-      </div>
-
-      <!-- 8. Backups -->
-      <div class="settings-section">
-        <div class="settings-section-title">${esc(t("local_backups"))} (${backups.length})</div>
-        ${backups.length ? backups.map(b => `
-          <div class="backup-item">
-            <div>
-              <div style="font-weight:500;">${esc(b.reason || "auto")}</div>
-              <div class="backup-time">${new Date(b.timestamp).toLocaleString()} · ${(b.delta.texts || []).length} texts, ${(b.delta.cards || []).length} cards</div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("theme"))}</div>
+            <div class="theme-toggle">
+              ${themes.map(th => `<button class="theme-btn ${s.theme === th.key ? "selected" : ""}" data-theme="${th.key}" type="button">${th.label}</button>`).join("")}
             </div>
-            <button class="btn btn-ghost" data-restore="${esc(b.id)}" style="flex:0 0 auto;padding:8px 12px;font-size:13px;">${esc(t("restore"))}</button>
           </div>
-        `).join("") : `<div class="backup-item" style="color:var(--text-2);">${esc(t("no_backups"))}</div>`}
-      </div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("accent"))}</div>
+            <div class="color-row">
+              ${accents.map(c => `<div class="color-dot ${s.accent === c ? "selected" : ""}" style="background:${c}" data-accent="${c}"></div>`).join("")}
+            </div>
+          </div>
+        </div>
+      </div>`;
 
-      <div style="text-align:center;color:var(--text-2);font-size:12px;padding:10px 0 30px;">AnchoText · Offline PWA · v4.0</div>
-    `;
+    // === Section 2: Text settings (sticky preview + controls) ===
+    const textSection = `
+      <div class="settings-section" data-section="text">
+        ${sectionHeader(t("text_settings"), "text")}
+        <div class="section-body">
+          <div class="live-preview" id="live-preview"></div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("font_size"))}: <span id="sp-fs-val">${s.fontSize}px</span></div>
+            <input type="range" min="14" max="32" step="1" value="${s.fontSize}" id="font-size-range" />
+          </div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("line_spacing"))}: <span id="sp-lh-val">${s.lineHeight}</span></div>
+            <input type="range" min="1.2" max="2.4" step="0.1" value="${s.lineHeight}" id="line-height-range" />
+          </div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("para_spacing"))}: <span id="sp-ps-val">${s.paraSpacing}px</span></div>
+            <input type="range" min="8" max="48" step="2" value="${s.paraSpacing}" id="para-spacing-range" />
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("font_family"))}</div>
+            <select id="font-family-select">
+              <option value="sans" ${s.fontFamily === "sans" ? "selected" : ""}>System Sans</option>
+              <option value="serif" ${s.fontFamily === "serif" ? "selected" : ""}>Serif</option>
+              <option value="mono" ${s.fontFamily === "mono" ? "selected" : ""}>Monospace</option>
+            </select>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("text_align"))}</div>
+            <div class="align-buttons" style="flex:0 0 auto;">
+              <button class="align-btn ${s.textAlign === "left" ? "selected" : ""}" data-align="left" type="button" title="${esc(t("left"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg></button>
+              <button class="align-btn ${s.textAlign === "justify" ? "selected" : ""}" data-align="justify" type="button" title="${esc(t("justify"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="3" y2="18"/></svg></button>
+              <button class="align-btn ${s.textAlign === "center" ? "selected" : ""}" data-align="center" type="button" title="${esc(t("center"))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg></button>
+            </div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("show_translation"))}</div>
+            <label class="switch"><input type="checkbox" id="toggle-translation" ${s.showTranslation ? "checked" : ""} /><span class="switch-track"></span></label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("show_transcription"))}</div>
+            <label class="switch"><input type="checkbox" id="toggle-transcription" ${s.showTranscription ? "checked" : ""} /><span class="switch-track"></span></label>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("highlight_vocab"))}</div>
+            <label class="switch"><input type="checkbox" id="toggle-vocab" ${s.highlightVocabulary ? "checked" : ""} /><span class="switch-track"></span></label>
+          </div>
+        </div>
+      </div>`;
+
+    // === Section 3: Dictionaries (unified list with radio + edit) ===
+    const allDicts = [
+      ...DICT_APP_PRESETS.map(p => ({ ...p, kind: "preset" })),
+      ...(s.externalDictAppCustom || []).map(c => ({ ...c, kind: "custom" }))
+    ];
+    const allWeb = [
+      ...ONLINE_PRESETS.map(p => ({ ...p, kind: "preset" })),
+      ...(s.externalWebCustom || []).map(c => ({ ...c, kind: "custom" }))
+    ];
+    const dictRow = (d, active, group) => `
+      <div class="dict-row ${active ? "active" : ""}" data-group="${group}" data-id="${esc(d.id)}">
+        <input type="radio" name="active-${group}" value="${esc(d.id)}" ${active ? "checked" : ""} />
+        <div class="dict-meta">
+          <div class="dict-name">${esc(d.name)}${d.kind === "custom" ? ` <span style="color:var(--text-3);font-weight:400;">(${esc(t("custom"))})</span>` : ""}</div>
+          <div class="dict-url">${esc(d.url)}</div>
+        </div>
+        <button class="icon-btn-sm" data-edit-dict="${esc(d.id)}" data-edit-group="${group}" aria-label="Edit" title="${esc(t("edit_dictionary"))}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        </button>
+      </div>`;
+
+    const dictSection = `
+      <div class="settings-section" data-section="dict">
+        ${sectionHeader(t("dictionaries"), "dict")}
+        <div class="section-body">
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("dict_app"))}</div>
+            <div class="preset-list" id="dict-app-list">
+              ${allDicts.map(d => dictRow(d, s.externalDictAppPreset === d.id, "app")).join("")}
+            </div>
+            <button class="btn btn-secondary" id="dict-add" style="margin-top:10px;padding:8px 12px;font-size:13px;">+ ${esc(t("add_dictionary"))}</button>
+          </div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:8px;">${esc(t("online_service"))}</div>
+            <div class="preset-list" id="dict-web-list">
+              ${allWeb.map(d => dictRow(d, s.externalWebPreset === d.id, "web")).join("")}
+            </div>
+            <button class="btn btn-secondary" id="web-add" style="margin-top:10px;padding:8px 12px;font-size:13px;">+ ${esc(t("add_dictionary"))}</button>
+          </div>
+        </div>
+      </div>`;
+
+    // === Section 4: Speech & Data ===
+    const speechSection = `
+      <div class="settings-section" data-section="speech">
+        ${sectionHeader(t("speech_data"), "speech")}
+        <div class="section-body">
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("tts_engine"))}</div>
+            <select id="tts-voice-select">
+              <option value="">Auto</option>
+              ${voiceOptions.map(v => `<option value="${esc(v.voiceURI)}" ${s.ttsVoiceURI === v.voiceURI ? "selected" : ""}>${esc(v.name)} (${esc(v.lang)})</option>`).join("")}
+            </select>
+          </div>
+          <button class="settings-row-btn" id="tts-open-system" type="button">
+            <span>${esc(t("tts_open_settings"))}</span>
+            <span class="chevron">›</span>
+          </button>
+          ${!state.speech.voices.length ? `<div class="settings-item"><div class="settings-item-sub">${esc(t("no_voice"))}</div></div>` : ""}
+        </div>
+      </div>`;
+
+    const dataSection = `
+      <div class="settings-section" data-section="data">
+        <div class="section-header">
+          <div class="settings-section-title">${esc(t("data_backup"))}</div>
+        </div>
+        <div class="section-body">
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label">${esc(t("storage_status"))}</div>
+            <div class="settings-item-sub">
+              Persistent: <strong style="color:${persistActive ? "#10B981" : "#F59E0B"}">${persistActive ? "Active" : "Inactive"}</strong><br/>
+              ${usage.used} / ${usage.quota} (${usage.percent}%)
+            </div>
+            <div class="storage-bar"><div class="storage-fill" style="width:${usage.percent}%"></div></div>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("export_data"))}</div>
+            <button class="btn btn-primary" id="btn-export" type="button" style="padding:10px 16px;">${esc(t("export_json"))}</button>
+          </div>
+          <div class="settings-item">
+            <div class="settings-item-label">${esc(t("import_backup"))}</div>
+            <button class="btn btn-secondary" id="btn-import" type="button" style="padding:10px 16px;">${esc(t("import_json"))}</button>
+            <input type="file" id="import-file" accept=".json,application/json" hidden />
+          </div>
+          <div class="settings-item" style="flex-direction:column;align-items:stretch;">
+            <div class="settings-item-label" style="margin-bottom:6px;">${esc(t("local_backups"))} (${backups.length})</div>
+            ${backups.length ? backups.map(b => `
+              <div class="backup-item">
+                <div>
+                  <div style="font-weight:500;">${esc(b.reason || "auto")}</div>
+                  <div class="backup-time">${new Date(b.timestamp).toLocaleString()} · ${(b.delta.texts || []).length} texts, ${(b.delta.cards || []).length} cards</div>
+                </div>
+                <button class="btn btn-ghost" data-restore="${esc(b.id)}" type="button" style="padding:8px 12px;font-size:13px;">${esc(t("restore"))}</button>
+              </div>
+            `).join("") : `<div class="backup-item" style="color:var(--text-2);">${esc(t("no_backups"))}</div>`}
+          </div>
+        </div>
+      </div>`;
+
+    container.innerHTML = generalSection + textSection + dictSection + speechSection + dataSection +
+      `<div style="text-align:center;color:var(--text-2);font-size:12px;padding:10px 0 30px;">AnchoText · Offline PWA · v4.1</div>`;
+
+    this.renderPreview();
     this.bind();
+  },
+
+  renderPreview() {
+    const p = $("#live-preview"); if (!p) return;
+    const s = state.settings;
+    p.innerHTML = `
+      <div class="preview-original">${esc(t("preview_text"))}</div>
+      ${s.showTranscription ? `<div class="preview-trans">${esc(t("preview_trans"))}</div>` : ""}
+      ${s.showTranslation ? `<div class="preview-tgt">${esc(t("preview_tgt"))}</div>` : ""}
+      <div style="margin-top:6px;">
+        <span class="preview-word ${s.highlightVocabulary ? "highlight" : ""}">${esc(t("preview_text").split(" ")[0])}</span>
+        <span style="color:var(--text-3);font-size:12px;font-family:var(--font-ui);"> ← ${s.highlightVocabulary ? "highlight" : "no highlight"}</span>
+      </div>
+    `;
   },
 
   async checkPersist() { if (!navigator.storage || !navigator.storage.persisted) return false; try { return await navigator.storage.persisted(); } catch { return false; } },
@@ -1486,319 +1546,297 @@ const SettingsUI = {
     return { used: fmt(used), quota: fmt(quota), percent: quota ? Math.min(100, Math.round((used / quota) * 100)) : 0 };
   },
 
-  bind() {
-    const rerenderPreview = () => {
-      const p = $(".live-preview"); if (!p) return;
-      const s = state.settings;
-      p.innerHTML = `
-        <div class="preview-original">${esc(t("preview_text"))}</div>
-        ${s.showTranscription ? `<div class="preview-trans">${esc(t("preview_trans"))}</div>` : ""}
-        ${s.showTranslation ? `<div class="preview-tgt">${esc(t("preview_tgt"))}</div>` : ""}
-        <div style="margin-top:6px;">
-          <span class="preview-word highlight">${esc(t("preview_text").split(" ")[0])}</span>
-          <span style="color:var(--text-2);font-size:12px;"> ← ${s.highlightVocabulary ? "highlight" : "no highlight"}</span>
-        </div>
-      `;
-    };
+  openDictEditor(group, id) {
+    const isApp = group === "app";
+    const presets = isApp ? DICT_APP_PRESETS : ONLINE_PRESETS;
+    const customList = isApp ? (state.settings.externalDictAppCustom || []) : (state.settings.externalWebCustom || []);
+    const preset = presets.find(p => p.id === id);
+    const custom = customList.find(c => c.id === id);
+    const existing = custom || preset;
+    if (!existing) return;
 
+    const isCustom = !!custom;
+    $("#modal-title").textContent = t("edit_dictionary");
+    $("#modal-body").innerHTML = `
+      <div class="field" style="margin-bottom:10px;">
+        <label>${esc(t("dict_name"))}</label>
+        <input type="text" id="de-name" value="${esc(existing.name)}" ${!isCustom ? "disabled" : ""} />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>${esc(t("dict_url"))}</label>
+        <input type="text" id="de-url" value="${esc(existing.url)}" ${!isCustom ? "disabled" : ""} />
+      </div>
+      ${!isCustom ? `<p style="font-size:12px;color:var(--text-3);">Preset dictionaries cannot be edited. Add a custom one to modify.</p>` : ""}
+    `;
+    $("#modal-footer").innerHTML = `
+      <button class="btn btn-ghost" id="de-cancel" type="button">${esc(t("cancel"))}</button>
+      ${isCustom ? `<button class="btn btn-primary" id="de-save" type="button">${esc(t("save"))}</button>` : ""}
+    `;
+    UI.openModal();
+    $("#de-cancel")?.addEventListener("click", () => UI.closeModal());
+    $("#de-save")?.addEventListener("click", async () => {
+      const name = $("#de-name").value.trim();
+      const url = $("#de-url").value.trim();
+      if (!name || !url) { toast(t("save_custom")); return; }
+      if (isApp) {
+        const list = (state.settings.externalDictAppCustom || []).map(c => c.id === id ? { ...c, name, url } : c);
+        await Settings.save("externalDictAppCustom", list);
+      } else {
+        const list = (state.settings.externalWebCustom || []).map(c => c.id === id ? { ...c, name, url } : c);
+        await Settings.save("externalWebCustom", list);
+      }
+      UI.closeModal();
+      this.render();
+    });
+  },
+
+  addDict(group) {
+    const isApp = group === "app";
+    $("#modal-title").textContent = t("add_dictionary");
+    $("#modal-body").innerHTML = `
+      <div class="field" style="margin-bottom:10px;">
+        <label>${esc(t("dict_name"))}</label>
+        <input type="text" id="de-name" placeholder="My dictionary" />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>${esc(t("dict_url"))}</label>
+        <input type="text" id="de-url" placeholder="https://example.com/?q={word}&sl={src}&tl={tgt}" />
+      </div>
+    `;
+    $("#modal-footer").innerHTML = `
+      <button class="btn btn-ghost" id="de-cancel" type="button">${esc(t("cancel"))}</button>
+      <button class="btn btn-primary" id="de-save" type="button">${esc(t("save"))}</button>
+    `;
+    UI.openModal();
+    $("#de-cancel")?.addEventListener("click", () => UI.closeModal());
+    $("#de-save")?.addEventListener("click", async () => {
+      const name = $("#de-name").value.trim();
+      const url = $("#de-url").value.trim();
+      if (!name || !url) { toast("Name and URL required"); return; }
+      const newId = "custom_" + uid();
+      const entry = { id: newId, name, url };
+      if (isApp) {
+        const list = [...(state.settings.externalDictAppCustom || []), entry];
+        await Settings.save("externalDictAppCustom", list);
+      } else {
+        const list = [...(state.settings.externalWebCustom || []), entry];
+        await Settings.save("externalWebCustom", list);
+      }
+      UI.closeModal();
+      this.render();
+    });
+  },
+
+  bind() {
+    const s = state.settings;
+
+    // --- Reset buttons ---
+    $$("[data-reset]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        if (!confirm(t("confirm_reset"))) return;
+        await Settings.resetSection(btn.dataset.reset);
+        toast(t("reset_section"));
+        this.render();
+      });
+    });
+
+    // --- General ---
     $("#ui-lang-select")?.addEventListener("change", async (e) => {
       await Settings.save("uiLang", e.target.value);
       this.render(); Nav.switch(Nav.currentTab);
     });
     $$("[data-theme]").forEach(btn => {
-      if (!btn.classList.contains("theme-btn")) return;
-      btn.addEventListener("click", async () => { await Settings.save("theme", btn.dataset.theme); this.render(); });
+      btn.addEventListener("click", async () => {
+        await Settings.save("theme", btn.dataset.theme);
+        $$("[data-theme]").forEach(b => b.classList.toggle("selected", b === btn));
+      });
     });
     $$("[data-accent]").forEach(dot => {
-      dot.addEventListener("click", async () => { await Settings.save("accent", dot.dataset.accent); this.render(); });
+      dot.addEventListener("click", async () => {
+        await Settings.save("accent", dot.dataset.accent);
+        $$("[data-accent]").forEach(d => d.classList.toggle("selected", d === dot));
+      });
     });
-    $("#font-size-range")?.addEventListener("input", (e) => {
-      Settings.save("fontSize", parseInt(e.target.value, 10));
-      const el = $("#sp-fs-val"); if (el) el.textContent = e.target.value + "px";
-      rerenderPreview();
+
+    // --- Text settings: real-time preview binding ---
+    const syncPreview = () => {
+      this.renderPreview();
+      if (Reader.text) Reader.render();
+    };
+    $("#font-size-range")?.addEventListener("input", async (e) => {
+      const v = parseInt(e.target.value, 10);
+      $("#sp-fs-val").textContent = v + "px";
+      await Settings.save("fontSize", v);
+      syncPreview();
     });
-    $("#line-height-range")?.addEventListener("input", (e) => {
-      Settings.save("lineHeight", parseFloat(e.target.value));
-      const el = $("#sp-lh-val"); if (el) el.textContent = e.target.value;
-      rerenderPreview();
+    $("#line-height-range")?.addEventListener("input", async (e) => {
+      const v = parseFloat(e.target.value);
+      $("#sp-lh-val").textContent = v;
+      await Settings.save("lineHeight", v);
+      syncPreview();
     });
-    $("#para-spacing-range")?.addEventListener("input", (e) => {
-      Settings.save("paraSpacing", parseInt(e.target.value, 10));
-      const el = $("#sp-ps-val"); if (el) el.textContent = e.target.value + "px";
-      rerenderPreview();
+    $("#para-spacing-range")?.addEventListener("input", async (e) => {
+      const v = parseInt(e.target.value, 10);
+      $("#sp-ps-val").textContent = v + "px";
+      await Settings.save("paraSpacing", v);
+      syncPreview();
     });
-    $("#font-family-select")?.addEventListener("change", (e) => { Settings.save("fontFamily", e.target.value); rerenderPreview(); });
+    $("#font-family-select")?.addEventListener("change", async (e) => {
+      await Settings.save("fontFamily", e.target.value);
+      syncPreview();
+    });
     $$("[data-align]").forEach(btn => {
-      btn.addEventListener("click", async () => { await Settings.save("textAlign", btn.dataset.align); this.render(); });
+      btn.addEventListener("click", async () => {
+        await Settings.save("textAlign", btn.dataset.align);
+        $$("[data-align]").forEach(b => b.classList.toggle("selected", b === btn));
+        syncPreview();
+      });
     });
-    $("#toggle-translation")?.addEventListener("change", (e) => { Settings.save("showTranslation", e.target.checked); rerenderPreview(); });
-    $("#toggle-transcription")?.addEventListener("change", (e) => { Settings.save("showTranscription", e.target.checked); rerenderPreview(); });
-    $("#toggle-vocab")?.addEventListener("change", (e) => { Settings.save("highlightVocabulary", e.target.checked); rerenderPreview(); });
+    $("#toggle-translation")?.addEventListener("change", async (e) => {
+      await Settings.save("showTranslation", e.target.checked);
+      this.renderPreview();
+      if (Reader.text) { Reader.render(); Reader.renderPlayerBar(); Reader.syncBottomBar(); }
+    });
+    $("#toggle-transcription")?.addEventListener("change", async (e) => {
+      await Settings.save("showTranscription", e.target.checked);
+      this.renderPreview();
+      if (Reader.text) { Reader.render(); Reader.renderPlayerBar(); Reader.syncBottomBar(); }
+    });
+    $("#toggle-vocab")?.addEventListener("change", async (e) => {
+      await Settings.save("highlightVocabulary", e.target.checked);
+      this.renderPreview();
+      if (Reader.text) { Reader.render(); Reader.syncBottomBar(); }
+    });
 
-    // Presets selection
-    $$("[data-preset]").forEach(row => {
-      row.addEventListener("click", async (e) => {
-        if (e.target.closest("[data-del-preset]")) return;
-        const type = row.dataset.preset;
-        const id = row.dataset.id;
-        if (type === "dict") await Settings.save("externalDictAppPreset", id);
-        else await Settings.save("externalWebPreset", id);
+    // --- Dictionaries ---
+    $$("[data-group] input[type=radio]").forEach(radio => {
+      radio.addEventListener("change", async () => {
+        const row = radio.closest("[data-group]");
+        const group = row.dataset.group;
+        const key = group === "app" ? "externalDictAppPreset" : "externalWebPreset";
+        await Settings.save(key, radio.value);
         this.render();
       });
     });
-    // Delete custom preset
-    $$("[data-del-preset]").forEach(btn => {
-      btn.addEventListener("click", async (e) => {
+    $$("[data-edit-dict]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
         e.stopPropagation();
-        const id = btn.dataset.delPreset;
-        const type = btn.dataset.delType;
-        const key = type === "dict" ? "externalDictAppCustom" : "externalWebCustom";
-        const list = (state.settings[key] || []).filter(c => c.id !== id);
-        await Settings.save(key, list);
-        const presetKey = type === "dict" ? "externalDictAppPreset" : "externalWebPreset";
-        if (state.settings[presetKey] === id) {
-          const fallback = type === "dict" ? DICT_APP_PRESETS[0].id : ONLINE_PRESETS[0].id;
-          await Settings.save(presetKey, fallback);
-        }
-        this.render();
+        this.openDictEditor(btn.dataset.editGroup, btn.dataset.editDict);
       });
     });
-    // Add custom preset
-    $("#dict-add-custom")?.addEventListener("click", async () => {
-      const url = $("#dict-custom-url")?.value?.trim();
-      if (!url) return;
-      const name = prompt("Preset name:", "My dictionary") || "Custom";
-      const id = "custom_" + uid();
-      const list = [...(state.settings.externalDictAppCustom || []), { id, name, url }];
-      await Settings.save("externalDictAppCustom", list);
-      await Settings.save("externalDictAppPreset", id);
-      this.render();
-    });
-    $("#web-add-custom")?.addEventListener("click", async () => {
-      const url = $("#web-custom-url")?.value?.trim();
-      if (!url) return;
-      const name = prompt("Preset name:", "My service") || "Custom";
-      const id = "custom_" + uid();
-      const list = [...(state.settings.externalWebCustom || []), { id, name, url }];
-      await Settings.save("externalWebCustom", list);
-      await Settings.save("externalWebPreset", id);
-      this.render();
-    });
+    $("#dict-add")?.addEventListener("click", () => this.addDict("app"));
+    $("#web-add")?.addEventListener("click", () => this.addDict("web"));
 
-    $("#tts-voice-select")?.addEventListener("change", (e) => Settings.save("ttsVoiceURI", e.target.value));
+    // --- Speech ---
+    $("#tts-voice-select")?.addEventListener("change", async (e) => {
+      await Settings.save("ttsVoiceURI", e.target.value);
+    });
     $("#tts-open-system")?.addEventListener("click", () => TTS.openSystemSettings());
-    $("#btn-export")?.addEventListener("click", async () => { await Backup.exportAll(); toast(t("export_done")); });
+
+    // --- Data ---
+    $("#btn-export")?.addEventListener("click", async () => {
+      await Backup.exportAll();
+      toast(t("export_done"));
+    });
     $("#btn-import")?.addEventListener("click", () => $("#import-file").click());
     $("#import-file")?.addEventListener("change", async (e) => {
       const file = e.target.files[0]; if (!file) return;
-      try { await Backup.importAll(file); await Settings.load(); toast(t("import_done")); this.render(); Library.render(); }
-      catch (err) { toast("Import failed: " + err.message, 4000); }
+      try {
+        await Backup.importAll(file);
+        toast(t("import_done"));
+        await Settings.load();
+        this.render();
+      } catch (err) { toast("Import failed: " + err.message); }
       e.target.value = "";
     });
     $$("[data-restore]").forEach(btn => {
       btn.addEventListener("click", async () => {
         if (!confirm(t("restore_confirm"))) return;
-        try { await Backup.restore(btn.dataset.restore); await Settings.load(); toast("Restored"); this.render(); Library.render(); }
-        catch (err) { toast("Restore failed: " + err.message, 4000); }
+        await Backup.restore(btn.dataset.restore);
+        await Settings.load();
+        toast(t("import_done"));
+        this.render();
       });
     });
   }
 };
 
-/* ---------- UI helpers ---------- */
+/* ============================================================
+   UI (modal)
+   ============================================================ */
 const UI = {
   openModal() { $("#modal-backdrop").hidden = false; $("#modal").hidden = false; $("#modal").setAttribute("aria-hidden", "false"); },
   closeModal() { $("#modal-backdrop").hidden = true; $("#modal").hidden = true; $("#modal").setAttribute("aria-hidden", "true"); }
 };
 
-/* ---------- Add Wizard ---------- */
-const AddWizard = {
-  step: 1, data: { src: "", tgt: "", title: "", sentences: [], words: [] },
-  open() { this.step = 1; this.data = { src: "", tgt: "", title: "", sentences: [], words: [] }; this.render(); },
-  render() {
-    $("#modal-title").textContent = `${t("create_step")} — ${this.step}/3`;
-    const body = $("#modal-body"); const footer = $("#modal-footer");
-    if (this.step === 1) {
-      body.innerHTML = `
-        <div class="wizard-steps"><div class="wizard-step active"></div><div class="wizard-step"></div><div class="wizard-step"></div></div>
-        <div class="row">
-          <div class="field"><label>Source</label><input id="wiz-src" placeholder="en" value="${esc(this.data.src)}" /></div>
-          <div class="field"><label>Target</label><input id="wiz-tgt" placeholder="ru" value="${esc(this.data.tgt)}" /></div>
-        </div>
-        <div class="field"><label>${esc(t("add_text"))}</label><input id="wiz-title" placeholder="Title" value="${esc(this.data.title)}" /></div>
-      `;
-      footer.innerHTML = `<button class="btn btn-ghost" id="wiz-cancel">${esc(t("cancel"))}</button><button class="btn btn-primary" id="wiz-next">${esc(t("next"))}</button>`;
-    } else if (this.step === 2) {
-      body.innerHTML = `
-        <div class="wizard-steps"><div class="wizard-step active"></div><div class="wizard-step active"></div><div class="wizard-step"></div></div>
-        <p class="hint">Format: <code>original|translation</code></p>
-        <div class="field"><textarea id="wiz-sentences" style="min-height:160px;" placeholder="Hello, world!|Привет, мир!">${esc(this.data.sentences.map(p => p.join("|")).join("\n"))}</textarea></div>
-      `;
-      footer.innerHTML = `<button class="btn btn-ghost" id="wiz-back">${esc(t("back"))}</button><button class="btn btn-primary" id="wiz-next">${esc(t("next"))}</button>`;
-    } else {
-      const wordRows = this.data.words.map((w, i) => `
-        <tr>
-          <td>${esc(w.word)}</td>
-          <td><input data-wid="${i}" data-field="transcription" value="${esc(w.transcription)}" /></td>
-          <td><input data-wid="${i}" data-field="translation" value="${esc(w.translation)}" /></td>
-        </tr>
-      `).join("");
-      body.innerHTML = `
-        <div class="wizard-steps"><div class="wizard-step active"></div><div class="wizard-step active"></div><div class="wizard-step active"></div></div>
-        <div style="max-height:40vh;overflow-y:auto;">
-          <table class="word-table">
-            <thead><tr><th>Word</th><th>Transcription</th><th>Translation</th></tr></thead>
-            <tbody>${wordRows || `<tr><td colspan="3" style="text-align:center;padding:16px;color:var(--text-2);">No words.</td></tr>`}</tbody>
-          </table>
-        </div>
-      `;
-      footer.innerHTML = `<button class="btn btn-ghost" id="wiz-back">${esc(t("back"))}</button><button class="btn btn-primary" id="wiz-save">${esc(t("save"))}</button>`;
-    }
-    this.bind(); UI.openModal();
-  },
-  bind() {
-    $("#modal-close")?.addEventListener("click", () => UI.closeModal());
-    $("#wiz-cancel")?.addEventListener("click", () => UI.closeModal());
-    $("#wiz-next")?.addEventListener("click", () => {
-      if (this.step === 1) {
-        const src = $("#wiz-src").value.trim(); const tgt = $("#wiz-tgt").value.trim(); const title = $("#wiz-title").value.trim();
-        if (!src || !tgt) { toast("Both language codes required"); return; }
-        this.data.src = src; this.data.tgt = tgt; this.data.title = title || `${src} → ${tgt}`;
-        this.step = 2; this.render();
-      } else if (this.step === 2) {
-        const raw = $("#wiz-sentences").value.trim(); if (!raw) { toast("Enter at least one pair"); return; }
-        const lines = raw.split("\n").map(l => l.trim()).filter(Boolean);
-        const pairs = [];
-        for (const line of lines) {
-          const parts = line.split("|").map(p => p.trim());
-          if (parts.length < 2 || !parts[0] || !parts[1]) { toast(`Invalid line: "${line}"`); return; }
-          pairs.push([parts[0], parts[1]]);
-        }
-        this.data.sentences = pairs;
-        const seen = new Map();
-        for (const [srcSent] of pairs) {
-          tokenize(srcSent, this.data.src).forEach(tok => {
-            if (!tok.isWord) return;
-            const key = tok.text.toLowerCase();
-            if (!seen.has(key)) seen.set(key, { word: tok.text, transcription: "", translation: "" });
-          });
-        }
-        this.data.words = [...seen.values()];
-        this.step = 3; this.render();
-      }
-    });
-    $("#wiz-back")?.addEventListener("click", () => { if (this.step > 1) { this.step--; this.render(); } });
-    $("#wiz-save")?.addEventListener("click", async () => {
-      $$("[data-wid]").forEach(input => {
-        const i = parseInt(input.dataset.wid, 10);
-        this.data.words[i][input.dataset.field] = input.value.trim();
-      });
-      const json = { src: this.data.src, tgt: this.data.tgt, s: this.data.sentences, w: this.data.words.map(w => [w.word, w.transcription, w.translation]) };
-      try { await Library.addTextFromJSON(json, this.data.title); toast(t("text_saved")); UI.closeModal(); Library.render(); }
-      catch (err) { toast("Save failed: " + err.message, 4000); }
-    });
-  }
-};
+/* ============================================================
+   Global event wiring
+   ============================================================ */
+function wireGlobal() {
+  $$(".tab").forEach(tab => tab.addEventListener("click", () => Nav.switch(tab.dataset.tab)));
 
-function openAddMenu() {
-  $("#modal-title").textContent = t("add_text");
-  $("#modal-body").innerHTML = `
-    <button class="btn btn-secondary" id="add-json" style="width:100%;margin-bottom:10px;padding:16px;">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      ${esc(t("load_json"))}
-    </button>
-    <button class="btn btn-secondary" id="add-wizard" style="width:100%;padding:16px;">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-      ${esc(t("create_step"))}
-    </button>
-    <input type="file" id="json-file" accept=".json,application/json" hidden />
-  `;
-  $("#modal-footer").innerHTML = `<button class="btn btn-ghost" id="add-cancel">${esc(t("cancel"))}</button>`;
-  UI.openModal();
-  $("#add-cancel").addEventListener("click", () => UI.closeModal());
-  $("#add-json").addEventListener("click", () => $("#json-file").click());
-  $("#json-file").addEventListener("change", async (e) => {
-    const file = e.target.files[0]; if (!file) return;
-    try {
-      const text = await file.text(); const json = JSON.parse(text);
-      await Library.addTextFromJSON(json, file.name.replace(/\.json$/i, ""));
-      toast(t("text_saved")); UI.closeModal(); Library.render();
-    } catch (err) { toast("Failed: " + err.message, 4000); }
-    e.target.value = "";
+  // Reader top bar
+  $("#reader-close")?.addEventListener("click", () => Reader.close());
+  $("#reader-settings-btn")?.addEventListener("click", () => {
+    const p = $("#reader-settings-panel");
+    if (p.hidden) ReaderSettings.open(); else ReaderSettings.close();
   });
-  $("#add-wizard").addEventListener("click", () => AddWizard.open());
+  $("#rsp-close")?.addEventListener("click", () => ReaderSettings.close());
+
+  // Player
+  $("#btn-play")?.addEventListener("click", () => Reader.togglePlay());
+  $("#btn-prev")?.addEventListener("click", () => Reader.prev());
+  $("#btn-next")?.addEventListener("click", () => Reader.next());
+  $("#speed-btn")?.addEventListener("click", () => Reader.cycleSpeed());
+
+  // Bottom bar tools (Task 1.3)
+  $("#btn-translation")?.addEventListener("click", () => Reader.toggleTranslation());
+  $("#btn-transcription")?.addEventListener("click", () => Reader.toggleTranscription());
+  $("#btn-highlight")?.addEventListener("click", () => Reader.toggleHighlight());
+
+  // FAB
+  $("#fab-add")?.addEventListener("click", async () => {
+    const choice = confirm("Add demo text? (Cancel to cancel)");
+    if (choice) {
+      await Library.createDemoText();
+      toast(t("text_saved"));
+      Nav.switch("library");
+    }
+  });
+
+  // Fallback menu
+  $("#fb-dict-app")?.addEventListener("click", () => FallbackMenu.openDictApp());
+  $("#fb-web")?.addEventListener("click", () => FallbackMenu.openWebService());
+  $("#fb-share")?.addEventListener("click", () => FallbackMenu.share());
+  $("#fallback-menu-backdrop")?.addEventListener("click", () => FallbackMenu.close());
+
+  // Word sheet backdrop
+  $("#word-sheet-backdrop")?.addEventListener("click", () => WordSheet.close());
+
+  // Modal backdrop
+  $("#modal-backdrop")?.addEventListener("click", () => UI.closeModal());
+
+  // Reader settings panel outside click
+  document.addEventListener("click", (e) => {
+    const p = $("#reader-settings-panel");
+    if (!p || p.hidden) return;
+    if (p.contains(e.target)) return;
+    if (e.target.closest("#reader-settings-btn")) return;
+    ReaderSettings.close();
+  });
 }
 
-/* ---------- Bootstrap ---------- */
-async function bootstrap() {
-  if (navigator.storage && navigator.storage.persist) { try { await navigator.storage.persist(); } catch {} }
+/* ============================================================
+   Boot
+   ============================================================ */
+(async function boot() {
   await state.db.open();
   await Settings.load();
-  state.cards = await state.db.getAll("cards");
-  const texts = await state.db.getAll("texts");
-  if (!texts.length) { await Library.createDemoText(); await Backup.snapshot("seed-demo", { force: true }); }
-
   Speech.loadVoices();
-  if (state.speech.synth.onvoiceschanged !== undefined) state.speech.synth.onvoiceschanged = () => Speech.loadVoices();
-
-  if ("serviceWorker" in navigator) {
-    try { await navigator.serviceWorker.register("./sw.js"); } catch (e) { console.warn("SW register failed:", e); }
+  if (state.speech.synth && state.speech.synth.onvoiceschanged !== undefined) {
+    state.speech.synth.onvoiceschanged = () => Speech.loadVoices();
   }
-
-  Nav.currentTab = "library";
+  state.cards = await state.db.getAll("cards");
+  wireGlobal();
   Nav.switch("library");
-}
-
-/* ---------- Events ---------- */
-function wireEvents() {
-  $$(".tab").forEach(tab => tab.addEventListener("click", () => { Nav.currentTab = tab.dataset.tab; Nav.switch(tab.dataset.tab); }));
-  $("#fab-add").addEventListener("click", openAddMenu);
-
-  $("#reader-back").addEventListener("click", () => Reader.close());
-  $("#btn-prev").addEventListener("click", () => Reader.prev());
-  $("#btn-next").addEventListener("click", () => Reader.next());
-  $("#btn-play").addEventListener("click", () => Reader.togglePlay());
-  $("#speed-btn").addEventListener("click", () => Reader.cycleSpeed());
-  $("#reader-settings").addEventListener("click", () => {
-    const panel = $("#reader-settings-panel");
-    if (panel.hidden) ReaderSettings.open(); else ReaderSettings.close();
-  });
-  $("#rsp-close").addEventListener("click", () => ReaderSettings.close());
-
-  $("#word-sheet-backdrop").addEventListener("click", () => WordSheet.close());
-  $("#fallback-menu-backdrop").addEventListener("click", () => FallbackMenu.close());
-  $("#fb-share").addEventListener("click", () => FallbackMenu.share());
-  $("#fb-dict").addEventListener("click", () => FallbackMenu.openDictApp());
-  $("#fb-web").addEventListener("click", () => FallbackMenu.openWebService());
-  $("#fb-cancel").addEventListener("click", () => FallbackMenu.close());
-
-  $("#modal-close").addEventListener("click", () => UI.closeModal());
-  $("#modal-backdrop").addEventListener("click", () => UI.closeModal());
-
-  let startY = 0;
-  const sheet = $("#word-sheet");
-  sheet.addEventListener("touchstart", (e) => { startY = e.touches[0].clientY; }, { passive: true });
-  sheet.addEventListener("touchend", (e) => { if (e.changedTouches[0].clientY - startY > 80) WordSheet.close(); }, { passive: true });
-
-  document.addEventListener("keydown", (e) => {
-    if ($("#reader-view").classList.contains("hidden")) return;
-    if (e.key === " ") { e.preventDefault(); Reader.togglePlay(); }
-    if (e.key === "ArrowLeft") Reader.prev();
-    if (e.key === "ArrowRight") Reader.next();
-    if (e.key === "Escape") {
-      if (!$("#fallback-menu").hidden) FallbackMenu.close();
-      else if (!$("#word-sheet").hidden) WordSheet.close();
-      else if (!$("#reader-settings-panel").hidden) ReaderSettings.close();
-      else if (!$("#modal").hidden) UI.closeModal();
-      else if (TextSelection.isActive()) TextSelection.hide();
-      else Reader.close();
-    }
-  });
-}
-
-/* ---------- Go ---------- */
-window.addEventListener("DOMContentLoaded", async () => {
-  wireEvents();
-  try { await bootstrap(); }
-  catch (e) { console.error("Bootstrap failed:", e); toast("Init error: " + e.message, 6000); }
-});
+})();
