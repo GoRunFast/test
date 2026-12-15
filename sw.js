@@ -1,8 +1,21 @@
-const CACHE_NAME = "anchotext-v4";
+const CACHE_NAME = "anchotext-v6";
 const ASSETS = [
-  "./", "./index.html", "./style.css", "./app.js", "./manifest.json",
-  "./icons/icon-192.png", "./icons/icon-512.png",
-  "./icons/icon-maskable-192.png", "./icons/icon-maskable-512.png"
+  "./",
+  "./index.html",
+  "./style.css",
+  "./app.js",
+  "./js/i18n.js",
+  "./js/flags.js",
+  "./js/core.js",
+  "./js/sheetio.js",
+  "./js/library.js",
+  "./js/read.js",
+  "./js/quiz.js",
+  "./js/settings.js",
+  "./manifest.json",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable.png"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
