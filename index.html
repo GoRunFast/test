@@ -83,13 +83,13 @@
 </button>
 
   <button class="tab" data-tab="settings" aria-label="Settings">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     <span data-i18n="settings">Settings</span>
   </button>
 </nav>
 
 <!-- ========== READER VIEW ========== -->
-<div id="reader-view" class="hidden" aria-hidden="true">
+<div id="reader-view" class="hidden" aria-hidden="true" inert>
   <div class="reader-top">
     <button class="icon-btn" id="reader-close" aria-label="Close">
       <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -152,13 +152,13 @@
 
 <!-- ========== WORD SHEET ========== -->
 <div id="word-sheet-backdrop" hidden></div>
-<div id="word-sheet" hidden aria-hidden="true">
+<div id="word-sheet" hidden aria-hidden="true" inert>
   <div id="word-sheet-body"></div>
 </div>
 
 <!-- ========== FALLBACK MENU ========== -->
 <div id="fallback-menu-backdrop" hidden></div>
-<div id="fallback-menu" hidden aria-hidden="true">
+<div id="fallback-menu" hidden aria-hidden="true" inert>
   <div id="fallback-word" class="word-title"></div>
   <div id="fallback-hint" class="settings-item-sub"></div>
   <div class="fallback-actions">
@@ -178,7 +178,7 @@
 
 <!-- ========== MODAL ========== -->
 <div id="modal-backdrop" hidden></div>
-<div id="modal" hidden aria-hidden="true">
+<div id="modal" hidden aria-hidden="true" inert>
   <div id="modal-title"></div>
   <div id="modal-body"></div>
   <div id="modal-footer"></div>
@@ -189,6 +189,7 @@
 
 <!-- ========== MODULES (order matters) ========== -->
 <script src="js/i18n.js"></script>
+<script src="js/i18n-ext.js"></script>
 <script src="js/flags.js"></script>
 <script src="js/core.js"></script>
 <script src="js/sheetio.js"></script>

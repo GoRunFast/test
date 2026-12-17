@@ -81,6 +81,7 @@ const Reader = {
     const view = $("#reader-view");
     view.classList.remove("hidden");
     view.setAttribute("aria-hidden", "false");
+    try { view.inert = false; } catch { /* older browsers */ }
     requestAnimationFrame(() => view.classList.add("open"));
 
     this.updateProgress();
@@ -97,8 +98,18 @@ const Reader = {
     if (window.TextSelection) TextSelection.hide();
     $("#reader-settings-panel").hidden = true;
     const view = $("#reader-view");
+    /* Blur any focused descendant before hiding so the browser
+       never warns about aria-hidden retaining focus; then mark
+       the container inert so descendants leave the a11y tree. */
+    if (view.contains(document.activeElement) && document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
     view.classList.remove("open");
-    setTimeout(() => { view.classList.add("hidden"); view.setAttribute("aria-hidden", "true"); }, 280);
+    setTimeout(() => {
+      view.classList.add("hidden");
+      view.setAttribute("aria-hidden", "true");
+      try { view.inert = true; } catch { /* older browsers */ }
+    }, 280);
     Nav.switch("read");
   },
 
@@ -618,11 +629,20 @@ const WordSheet = {
     $("#word-sheet-backdrop").hidden = false;
     $("#word-sheet").hidden = false;
     $("#word-sheet").setAttribute("aria-hidden", "false");
+    try { $("#word-sheet").inert = false; } catch { /* older browsers */ }
   },
   close() {
+    const sheet = $("#word-sheet");
+    /* Blur the active descendant before hiding so aria-hidden
+       never traps focus; restore focus to the reader afterwards. */
+    if (sheet && sheet.contains(document.activeElement) && document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
     $("#word-sheet-backdrop").hidden = true;
-    $("#word-sheet").hidden = true;
-    $("#word-sheet").setAttribute("aria-hidden", "true");
+    sheet.hidden = true;
+    sheet.setAttribute("aria-hidden", "true");
+    try { sheet.inert = true; } catch { /* older browsers */ }
+    window._sheetClosedAt = Date.now();
   }
 };
 
@@ -728,14 +748,21 @@ const UnknownBar = {
     bd.hidden = false;
     bar.hidden = false;
     bar.setAttribute("aria-hidden", "false");
+    try { bar.inert = false; } catch { /* older browsers */ }
   },
 
   hide() {
     const bar = document.getElementById("uwBar");
     const bd = document.getElementById("uw-backdrop");
-    if (bar && bar.contains(document.activeElement)) document.activeElement.blur();
+    if (bar && bar.contains(document.activeElement) && document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
     if (bd) bd.hidden = true;
-    if (bar) { bar.hidden = true; bar.setAttribute("aria-hidden", "true"); }
+    if (bar) {
+      bar.hidden = true;
+      bar.setAttribute("aria-hidden", "true");
+      try { bar.inert = true; } catch { /* older browsers */ }
+    }
     this._visible = false;
   },
 
@@ -825,15 +852,22 @@ const NewWord = {
     bd.hidden = false;
     modal.hidden = false;
     modal.setAttribute("aria-hidden", "false");
+    try { modal.inert = false; } catch { /* older browsers */ }
     setTimeout(() => $("#nwTr")?.focus?.(), 50);
   },
 
   close() {
     const bd = document.getElementById("uw-bg-backdrop");
     const modal = document.getElementById("uwBg");
-    if (modal && modal.contains(document.activeElement)) document.activeElement.blur();
+    if (modal && modal.contains(document.activeElement) && document.activeElement && document.activeElement.blur) {
+      document.activeElement.blur();
+    }
     if (bd) bd.hidden = true;
-    if (modal) { modal.hidden = true; modal.setAttribute("aria-hidden", "true"); }
+    if (modal) {
+      modal.hidden = true;
+      modal.setAttribute("aria-hidden", "true");
+      try { modal.inert = true; } catch { /* older browsers */ }
+    }
   },
 
   async save() {
@@ -862,14 +896,9 @@ const NewWord = {
   }
 };
 
-if (window.UI && typeof UI.closeModal === "function") {
-  const _origCloseModal = UI.closeModal.bind(UI);
-  UI.closeModal = function () {
-    const m = document.getElementById("modal");
-    if (m && m.contains(document.activeElement)) document.activeElement.blur();
-    _origCloseModal();
-  };
-}
+/* The base UI.closeModal (core.js) already blurs the active
+   descendant, toggles aria-hidden + inert, restores focus to the
+   trigger and hides #modal-backdrop. No extra wrapper needed. */
 
 /* ============================================================
    READER SETTINGS POPOVER
@@ -911,8 +940,16 @@ const ReaderSettings = {
 
     body.innerHTML = `
       <div class="field" style="margin-bottom:10px;">
-        <label>${esc(t("font_size"))}: <span id="rsp-fs-val">${s.fontSize}px</span></label>
+        <label>${esc(t("original_text_size") || t("font_size"))}: <span id="rsp-fs-val">${s.fontSize}px</span></label>
         <input type="range" min="14" max="32" step="1" value="${s.fontSize}" id="rsp-font-size" />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>${esc(t("transcription_size") || "Transcription size")}: <span id="rsp-tfs-val">${s.transcriptionFontSize || 14}px</span></label>
+        <input type="range" min="10" max="26" step="1" value="${s.transcriptionFontSize || 14}" id="rsp-tr-font-size" />
+      </div>
+      <div class="field" style="margin-bottom:10px;">
+        <label>${esc(t("translation_size") || "Translation size")}: <span id="rsp-tls-val">${s.translationFontSize || 15}px</span></label>
+        <input type="range" min="10" max="26" step="1" value="${s.translationFontSize || 15}" id="rsp-tl-font-size" />
       </div>
       <div class="field" style="margin-bottom:10px;">
         <label>${esc(t("line_spacing"))}: <span id="rsp-lh-val">${s.lineHeight}</span></label>
@@ -960,6 +997,16 @@ const ReaderSettings = {
       const v = parseInt(e.target.value, 10);
       $("#rsp-fs-val").textContent = v + "px";
       await Settings.save("fontSize", v); refresh();
+    });
+    $("#rsp-tr-font-size")?.addEventListener("input", async (e) => {
+      const v = parseInt(e.target.value, 10);
+      $("#rsp-tfs-val").textContent = v + "px";
+      await Settings.save("transcriptionFontSize", v); refresh();
+    });
+    $("#rsp-tl-font-size")?.addEventListener("input", async (e) => {
+      const v = parseInt(e.target.value, 10);
+      $("#rsp-tls-val").textContent = v + "px";
+      await Settings.save("translationFontSize", v); refresh();
     });
     $("#rsp-line-height")?.addEventListener("input", async (e) => {
       const v = parseFloat(e.target.value);

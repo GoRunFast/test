@@ -32,6 +32,62 @@ const TEXT_LANG_SET = new Set(TEXT_LANGUAGES.map(l => l[0]));
 const UI_LANGS = ["en", "zh", "hi", "es", "ar", "fr", "ja", "de", "ru"];
 const UI_LANG_NAMES = { en: "English", zh: "中文", hi: "हिन्दी", es: "Español", ar: "العربية", fr: "Français", ja: "日本語", de: "Deutsch", ru: "Русский" };
 
+/* ============================================================
+   Unified Language Registry — single source of truth.
+   Every language picker (Interface, Native, Study, Library,
+   Read, Quiz, Import Wizard) reads from LANGUAGES so the code,
+   English name, native name and flag badge stay in sync.
+   Entries for UI-only languages (without a content-language
+   row in TEXT_LANGUAGES) are merged in below.
+   ============================================================ */
+const LANG_NATIVE_NAMES = {
+  az: "Azərbaycanca", sq: "Shqip", en: "English", ar: "العربية", hy: "Հայերեն", as: "অসমীয়া",
+  be: "Беларуская", bn: "বাংলা", my: "မြန်မာ", bg: "Български", bs: "Bosanski", bho: "भोजपुरी",
+  hu: "Magyar", vi: "Tiếng Việt", el: "Ελληνικά", ka: "ქართული", gu: "ગુજરાતી", da: "Dansk",
+  dv: "ދިވެހި", id: "Bahasa Indonesia", es: "Español", it: "Italiano", kn: "ಕನ್ನಡ", ca: "Català",
+  ky: "Кыргызча", zh: "中文", ko: "한국어", km: "ខ្មែរ", lo: "ລາວ", lv: "Latviešu",
+  lt: "Lietuvių", mk: "Македонски", mg: "Malagasy", ml: "മലയാളം", mr: "मराठी", mn: "Монгол",
+  de: "Deutsch", ne: "नेपाली", nl: "Nederlands", nb: "Norsk", or: "ଓଡ଼ିଆ", fa: "فارسی",
+  pl: "Polski", pt: "Português", ps: "پښتو", ro: "Română", ru: "Русский", sh: "Srpskohrvatski",
+  si: "සිංහල", sk: "Slovenčina", sl: "Slovenščina", sw: "Kiswahili", tg: "Тоҷикӣ", th: "ไทย",
+  ta: "தமிழ்", te: "తెలుగు", tr: "Türkçe", uz: "Oʻzbekcha", uk: "Українська", ur: "اردو",
+  fi: "Suomi", fr: "Français", ha: "Hausa", hi: "हिन्दी", hr: "Hrvatski", cs: "Čeština",
+  sv: "Svenska", et: "Eesti", ja: "日本語"
+};
+
+/* One entry per supported language (UI + content). Built from
+   TEXT_LANGUAGES, then UI_LANGS is merged in so interface-only
+   codes are still selectable. */
+const LANGUAGES = (function buildLangRegistry() {
+  const map = new Map();
+  for (const [code, enName] of TEXT_LANGUAGES) {
+    map.set(code, { code, en: enName, native: LANG_NATIVE_NAMES[code] || enName });
+  }
+  for (const code of UI_LANGS) {
+    if (!map.has(code)) {
+      const enName = UI_LANG_NAMES[code] || code;
+      map.set(code, { code, en: enName, native: LANG_NATIVE_NAMES[code] || enName });
+    } else {
+      const row = map.get(code);
+      row.native = row.native || LANG_NATIVE_NAMES[code] || row.en;
+    }
+  }
+  return [...map.values()].sort((a, b) =>
+    a.en.localeCompare(b.en, "en", { sensitivity: "base" }));
+})();
+
+/* Look up a single registry entry by code. */
+function langEntry(code) {
+  const c = String(code || "").split("-")[0].toLowerCase();
+  return LANGUAGES.find(l => l.code === c) || null;
+}
+
+/* Inline flag + localized name, used by every language picker,
+   tag and list item so flags appear consistently everywhere. */
+function langFlagBadge(code, extra = "") {
+  return flagBadge(code, extra);
+}
+
 /* ---------- Dictionary apps (native URI deep links) ----------
    These launch the installed dictionary / translator apps
    directly instead of opening a website. */
@@ -59,10 +115,11 @@ const ONLINE_PRESETS = [
 const DEFAULTS = {
   general: { theme: "amoled", accent: "#3B82F6", uiLang: "en", nativeLang: "" },
   text: {
-    fontSize: 21, fontFamily: "serif", lineHeight: 1.7, paraSpacing: 22, textAlign: "left",
+    fontSize: 21, transcriptionFontSize: 14, translationFontSize: 15,
+    fontFamily: "serif", lineHeight: 1.7, paraSpacing: 22, textAlign: "left",
     showTranslation: true, highlightVocabulary: true, trActive: [0, 1]
   },
-  dict: { externalDictAppPreset: "google-translate-app", externalWebPreset: "google", externalDictAppCustom: [], externalWebCustom: [] },
+  dict: { studyLangs: [] },
   speech: { ttsVoiceURI: "", speed: 1 }
 };
 
@@ -120,6 +177,8 @@ const state = {
     theme: "amoled",
     accent: "#3B82F6",
     fontSize: 21,
+    transcriptionFontSize: 14,
+    translationFontSize: 15,
     fontFamily: "serif",
     lineHeight: 1.7,
     paraSpacing: 22,
@@ -137,6 +196,11 @@ const state = {
     /* Quiz study-material selection: { all: true } → every saved word;
        { all: false, ids: [...] } → the explicit word card ids. */
     quizCardSel: { all: true, ids: [] },
+    /* Training modes: ['flashcards','typed'] */
+    quizModes: ["flashcards"],
+    /* Per-language study config */
+    studyLangs: [],
+    /* Legacy global dict settings kept for backward-compatible resolution */
     externalDictAppPreset: "google-translate-app",
     externalWebPreset: "google",
     externalDictAppCustom: [],
@@ -156,21 +220,25 @@ const esc = (str) => String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<"
 function langName(code) {
   if (!code) return "Unknown";
   const c = String(code).split("-")[0].toLowerCase();
+  const entry = langEntry(c);
+  /* Prefer the localized DisplayNames; fall back to the registry's
+     English name, then the raw code. */
   try {
     const dn = new Intl.DisplayNames([state?.settings?.uiLang || "en"], { type: "language" });
     const name = dn.of(c);
     if (name && name.toLowerCase() !== c) return name;
   } catch { /* fall through */ }
-  const entry = TEXT_LANGUAGES.find(l => l[0] === c);
-  return entry ? entry[1] : code.toUpperCase();
+  if (entry) return entry.en;
+  return code.toUpperCase();
 }
 
 /* Language list sorted alphabetically by the LOCALIZED display
    name — used by every language picker in the app (import wizard,
-   settings), so lists stay alphabetical in any UI language. */
+   settings, study-language editor), so lists stay alphabetical in
+   any UI language. Now backed by the unified LANGUAGES registry. */
 function sortedTextLanguages() {
-  return TEXT_LANGUAGES
-    .map(([code, name]) => ({ code, name, label: langName(code) }))
+  return LANGUAGES
+    .map(l => ({ code: l.code, name: l.en, label: langName(l.code), native: l.native, flag: l.code }))
     .sort((a, b) => a.label.localeCompare(b.label, state?.settings?.uiLang || "en", { sensitivity: "base" }));
 }
 
@@ -408,12 +476,14 @@ const Settings = {
     this.apply();
   },
   async save(key, value) { state.settings[key] = value; await state.db.put("settings", { key, value }); this.apply(); },
-  apply() {
+    apply() {
     document.body.dataset.theme = state.settings.theme;
     const root = document.documentElement.style;
     root.setProperty("--accent-color", state.settings.accent);
-    // Reader-scoped typography — never affects UI
+    // Reader-scoped typography ? never affects UI
     root.setProperty("--reader-font-size", state.settings.fontSize + "px");
+    root.setProperty("--reader-transcription-size", (state.settings.transcriptionFontSize || 14) + "px");
+    root.setProperty("--reader-translation-size", (state.settings.translationFontSize || 15) + "px");
     root.setProperty("--line-height", state.settings.lineHeight);
     root.setProperty("--para-spacing", state.settings.paraSpacing + "px");
     root.setProperty("--text-align", state.settings.textAlign);
@@ -522,36 +592,88 @@ const Nav = {
   }
 };
 
+/* ---------- Overlay focus management ----------
+   Centralised helper for every modal/sheet/reader container that
+   can grab focus. Before hiding we blur the active descendant (or
+   move focus to a safe trigger) so the browser never complains
+   about an aria-hidden element retaining focus, and we toggle the
+   `inert` attribute alongside `hidden`/`aria-hidden` so descendants
+   are also removed from the tab order and accessibility tree. */
+function hideOverlay(el, { returnFocus } = {}) {
+  if (!el) return;
+  if (el.contains(document.activeElement) && document.activeElement && document.activeElement.blur) {
+    document.activeElement.blur();
+  }
+  if (returnFocus && returnFocus.focus) { try { returnFocus.focus(); } catch { /* ignore */ } }
+  el.setAttribute("aria-hidden", "true");
+  try { el.inert = true; } catch { /* older browsers */ }
+  el.hidden = true;
+}
+function showOverlay(el) {
+  if (!el) return;
+  el.hidden = false;
+  el.setAttribute("aria-hidden", "false");
+  try { el.inert = false; } catch { /* older browsers */ }
+}
+
 /* ---------- Modal ---------- */
 const UI = {
-  openModal() { $("#modal-backdrop").hidden = false; $("#modal").hidden = false; $("#modal").setAttribute("aria-hidden", "false"); },
-  closeModal() { $("#modal-backdrop").hidden = true; $("#modal").hidden = true; $("#modal").setAttribute("aria-hidden", "true"); }
+  _lastFocus: null,
+  openModal() {
+    this._lastFocus = document.activeElement;
+    $("#modal-backdrop").hidden = false;
+    showOverlay($("#modal"));
+  },
+  closeModal() { hideOverlay($("#modal"), { returnFocus: this._lastFocus }); this._lastFocus = null; $("#modal-backdrop").hidden = true; }
 };
 
 /* ---------- Dictionary link resolver (deep links + online) ---------- */
 const DictLinks = {
   resolveTemplate(template, word, src, tgt) {
+    const from = src || "";
+    const to = tgt || "";
     return String(template || "")
       .replace(/\{word\}/g, encodeURIComponent(word))
-      .replace(/\{src\}/g, encodeURIComponent(src || ""))
-      .replace(/\{tgt\}/g, encodeURIComponent(tgt || ""))
-      .replace(/\{lang\}/g, encodeURIComponent(tgt || ""));
+      .replace(/\{text\}/g, encodeURIComponent(word))
+      .replace(/\{src\}/g, encodeURIComponent(from))
+      .replace(/\{from\}/g, encodeURIComponent(from))
+      .replace(/\{tgt\}/g, encodeURIComponent(to))
+      .replace(/\{to\}/g, encodeURIComponent(to))
+      .replace(/\{lang\}/g, encodeURIComponent(to || from));
   },
-  appTemplate() {
+  langCfg(langCode) {
+    const code = String(langCode || "").split("-")[0].toLowerCase();
+    return (state.settings.studyLangs || []).find(l => String(l.code || "").toLowerCase() === code) || null;
+  },
+  appTemplate(langCode) {
+    const cfg = this.langCfg(langCode);
+    if (cfg) {
+      if (cfg.appUriMode === "custom" && cfg.appUri) return cfg.appUri;
+      const preset = DICT_APP_PRESETS.find(p => p.id === (cfg.appUriPreset || cfg.appUri));
+      if (preset) return preset.url;
+      if (cfg.appUri) return cfg.appUri;
+    }
     const custom = (state.settings.externalDictAppCustom || []).find(c => c.id === state.settings.externalDictAppPreset);
     if (custom) return custom.url;
     let preset = DICT_APP_PRESETS.find(p => p.id === state.settings.externalDictAppPreset);
     if (!preset) preset = DICT_APP_PRESETS.find(p => p.id === LEGACY_APP_PRESET_MAP[state.settings.externalDictAppPreset]);
     return (preset || DICT_APP_PRESETS[0]).url;
   },
-  webTemplate() {
+  webTemplate(langCode) {
+    const cfg = this.langCfg(langCode);
+    if (cfg) {
+      if (cfg.dictUrlMode === "custom" && cfg.dictUrl) return cfg.dictUrl;
+      const preset = ONLINE_PRESETS.find(p => p.id === (cfg.dictUrlPreset || cfg.dictUrl));
+      if (preset) return preset.url;
+      if (cfg.dictUrl) return cfg.dictUrl;
+    }
     const custom = (state.settings.externalWebCustom || []).find(c => c.id === state.settings.externalWebPreset);
     if (custom) return custom.url;
     const preset = ONLINE_PRESETS.find(p => p.id === state.settings.externalWebPreset) || ONLINE_PRESETS[0];
     return preset.url;
   },
-  openApp(word, src, tgt) { openExternal(this.resolveTemplate(this.appTemplate(), word, src, tgt)); },
-  openWeb(word, src, tgt) { openExternal(this.resolveTemplate(this.webTemplate(), word, src, tgt)); }
+  openApp(word, src, tgt) { openExternal(this.resolveTemplate(this.appTemplate(src), word, src, tgt)); },
+  openWeb(word, src, tgt) { openExternal(this.resolveTemplate(this.webTemplate(src), word, src, tgt)); }
 };
 
 /* ============================================================

@@ -1,10 +1,11 @@
-const CACHE_NAME = "anchotext-v6";
+const CACHE_NAME = "anchotext-v7";
 const ASSETS = [
   "./",
   "./index.html",
   "./style.css",
   "./app.js",
   "./js/i18n.js",
+  "./js/i18n-ext.js",
   "./js/flags.js",
   "./js/core.js",
   "./js/sheetio.js",
