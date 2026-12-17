@@ -113,7 +113,7 @@ const SettingsUI = {
         <div class="set-body">
           <div class="live-preview" id="live-preview"></div>
 
-          <div class="set-grid-3">
+          <div class="set-grid-2">
             <div class="set-row set-row-stack">
               <label class="set-label" for="font-size-range">${esc(t("original_text_size") || "Original text size")} <span class="set-val" id="sp-fs-val">${s.fontSize}px</span></label>
               <input type="range" min="14" max="32" step="1" value="${s.fontSize}" id="font-size-range" />
@@ -126,9 +126,6 @@ const SettingsUI = {
               <label class="set-label" for="tl-font-size-range">${esc(t("translation_size") || "Translation size")} <span class="set-val" id="sp-tls-val">${s.translationFontSize||15}px</span></label>
               <input type="range" min="10" max="26" step="1" value="${s.translationFontSize||15}" id="tl-font-size-range" />
             </div>
-          </div>
-
-          <div class="set-grid-2">
             <div class="set-row set-row-stack">
               <label class="set-label" for="line-height-range">${esc(t("line_spacing"))} <span class="set-val" id="sp-lh-val">${s.lineHeight}</span></label>
               <input type="range" min="1.2" max="2.4" step="0.1" value="${s.lineHeight}" id="line-height-range" />
@@ -137,33 +134,31 @@ const SettingsUI = {
               <label class="set-label" for="para-spacing-range">${esc(t("para_spacing"))} <span class="set-val" id="sp-ps-val">${s.paraSpacing}px</span></label>
               <input type="range" min="8" max="48" step="2" value="${s.paraSpacing}" id="para-spacing-range" />
             </div>
-          </div>
-
-          <div class="set-grid-2">
             <div class="set-row set-row-stack">
               <label class="set-label" for="font-family-select-btn">${esc(t("font_family"))}</label>
               ${this.customSelectHtml("font-family-select", s.fontFamily, fontOptions, { showFontPreview: true })}
             </div>
-            <div class="set-row set-row-stack">
-              <label class="set-label">${esc(t("text_align"))}</label>
-              ${this.alignSelectHtml(s.textAlign || "left")}
-            </div>
+          </div>
+
+          <div class="set-row set-row-align">
+            <span class="set-label">${esc(t("text_align"))}</span>
+            ${this.alignSelectHtml(s.textAlign || "left")}
           </div>
 
           <div class="set-toggle-row">
             <label class="set-toggle-pill ${s.showTranslation?"active":""}" title="${esc(t("show_translation"))}">
               <input type="checkbox" id="toggle-translation" ${s.showTranslation?"checked":""} />
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg>
               <span>${esc(t("translation") || "Translation")}</span>
             </label>
             <label class="set-toggle-pill ${(s.trActive||[]).length?"active":""}" title="${esc(t("show_transcription"))}">
               <input type="checkbox" id="toggle-transcription" ${(s.trActive||[]).length?"checked":""} />
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg>
               <span>${esc(t("transcription") || "Transcription")}</span>
             </label>
             <label class="set-toggle-pill ${s.highlightVocabulary?"active":""}" title="${esc(t("highlight_vocab"))}">
               <input type="checkbox" id="toggle-vocab" ${s.highlightVocabulary?"checked":""} />
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
               <span>${esc(t("highlight_short") || "Highlight")}</span>
             </label>
           </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "anchotext-v7";
+const CACHE_NAME = "anchotext-v8";
 const ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,7 @@ const ASSETS = [
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
-  "./icons/icon-maskable.png"
+  "./icons/icon-maskable-512.png"
 ];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
